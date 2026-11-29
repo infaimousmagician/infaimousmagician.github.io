@@ -9063,7 +9063,6 @@
   if (textPositionSelect) {
     textPositionSelect.addEventListener("change", () => {
       setTextPosition(textPositionSelect.value);
-      showToast("info", textPositionSelect.value === "bottom-left" ? "Position: Bottom Left" : "Position: Top Left", `Chatlog positioned at ${textPositionSelect.value === "bottom-left" ? "bottom left" : "top left"}. Drag freely anytime.`);
     });
   }
 
