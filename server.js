@@ -311,7 +311,7 @@ function generateUploadSessionId() {
   return out;
 }
 
-async function uploadToPostimagesAnonymous({ base64Data, safeName, safeType }) {
+async function uploadToPostimagesAnonymous({ binaryBuffer, base64Data, safeName, safeType }) {
   // Step 1: Fetch Postimages homepage to get a valid web upload token and session cookie
   const homeResp = await fetch('https://postimages.org/', {
     method: 'GET',
@@ -349,8 +349,8 @@ async function uploadToPostimagesAnonymous({ base64Data, safeName, safeType }) {
     webp: 'image/webp'
   };
   const mimeType = mimeMap[safeType] || 'image/png';
-  const binaryBuffer = Buffer.from(base64Data, 'base64');
-  const blob = new Blob([binaryBuffer], { type: mimeType });
+  const payloadBuffer = Buffer.isBuffer(binaryBuffer) ? binaryBuffer : Buffer.from(base64Data, 'base64');
+  const blob = new Blob([payloadBuffer], { type: mimeType });
 
   const formData = new FormData();
   if (token) formData.append('token', token);
@@ -397,7 +397,7 @@ async function uploadToPostimagesAnonymous({ base64Data, safeName, safeType }) {
     return {
       ok: false,
       status: uploadResp.status || 400,
-      error: json?.error || 'Postimages anonymous upload was rejected.'
+      error: json?.error?.message || json?.error || 'Postimages anonymous upload was rejected.'
     };
   }
 
@@ -420,6 +420,24 @@ async function uploadToPostimagesAnonymous({ base64Data, safeName, safeType }) {
   };
 }
 
+function detectImageTypeFromMagicBytes(buf) {
+  if (!Buffer.isBuffer(buf) || buf.length < 12) return null;
+  // PNG: 89 50 4E 47 0D 0A 1A 0A
+  if (buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47) return 'png';
+  // GIF: GIF87a / GIF89a
+  if (buf[0] === 0x47 && buf[1] === 0x49 && buf[2] === 0x46 && buf[3] === 0x38) return 'gif';
+  // JPEG: FF D8 FF
+  if (buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) return 'jpg';
+  // WEBP: RIFF....WEBP
+  if (buf.toString('ascii', 0, 4) === 'RIFF' && buf.toString('ascii', 8, 12) === 'WEBP') return 'webp';
+  return null;
+}
+
+const postimagesRawParser = express.raw({
+  type: ['image/png', 'image/gif', 'image/jpeg', 'image/webp', 'application/octet-stream'],
+  limit: '32mb'
+});
+
 app.get('/api/postimages-status', (req, res) => {
   const apiKey = process.env.POSTIMAGES_API_KEY ? process.env.POSTIMAGES_API_KEY.trim() : '';
   res.json({
@@ -429,42 +447,70 @@ app.get('/api/postimages-status', (req, res) => {
   });
 });
 
-app.post('/api/upload-postimages', async (req, res) => {
+app.post('/api/upload-postimages', postimagesRawParser, async (req, res) => {
   try {
     const envApiKey = process.env.POSTIMAGES_API_KEY ? process.env.POSTIMAGES_API_KEY.trim() : '';
-    const { image, name, type } = req.body || {};
+    let binaryBuffer = null;
+    let base64Data = '';
+    let safeType = 'png';
+    let safeName = 'gta-rp-chatlog';
 
-    if (typeof image !== 'string' || !image.trim()) {
-      return res.status(400).json({
-        success: false,
-        error: 'Missing image data for upload.'
-      });
+    if (Buffer.isBuffer(req.body) && req.body.length > 0) {
+      binaryBuffer = req.body;
+      if (binaryBuffer.length > 30 * 1024 * 1024) {
+        return res.status(413).json({
+          success: false,
+          error: 'Image is too large for Postimages upload. Try reducing dimensions.'
+        });
+      }
+      const detectedType = detectImageTypeFromMagicBytes(binaryBuffer);
+      if (!detectedType) {
+        return res.status(400).json({
+          success: false,
+          error: 'Unsupported or invalid binary image payload.'
+        });
+      }
+      safeType = detectedType;
+      const headerName = typeof req.headers['x-upload-name'] === 'string' ? req.headers['x-upload-name'].trim() : '';
+      safeName = headerName.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64) || 'gta-rp-chatlog';
+      if (envApiKey) {
+        base64Data = binaryBuffer.toString('base64');
+      }
+    } else {
+      const { image, name, type } = req.body || {};
+
+      if (typeof image !== 'string' || !image.trim()) {
+        return res.status(400).json({
+          success: false,
+          error: 'Missing image data for upload.'
+        });
+      }
+
+      const dataUriMatch = image.match(/^data:image\/([a-zA-Z0-9+.-]+);base64,/);
+      const detectedExt = dataUriMatch ? dataUriMatch[1].toLowerCase().replace('jpeg', 'jpg') : '';
+      const requestedType = typeof type === 'string' ? type.trim().toLowerCase() : '';
+      const candidateType = requestedType || detectedExt || 'png';
+      safeType = POSTIMAGES_ALLOWED_TYPES.has(candidateType) ? candidateType : 'png';
+
+      base64Data = image.replace(/^data:image\/[a-zA-Z0-9+.-]+;base64,/, '').replace(/\s+/g, '');
+      if (!base64Data || !/^[A-Za-z0-9+/=]+$/.test(base64Data)) {
+        return res.status(400).json({
+          success: false,
+          error: 'Invalid base64 image payload.'
+        });
+      }
+
+      // Limit decoded upload size to ~30MB
+      if (base64Data.length > 42 * 1024 * 1024) {
+        return res.status(413).json({
+          success: false,
+          error: 'Image is too large for Postimages upload. Try reducing dimensions.'
+        });
+      }
+
+      const rawName = typeof name === 'string' ? name.trim() : '';
+      safeName = rawName.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64) || 'gta-rp-chatlog';
     }
-
-    const dataUriMatch = image.match(/^data:image\/([a-zA-Z0-9+.-]+);base64,/);
-    const detectedExt = dataUriMatch ? dataUriMatch[1].toLowerCase().replace('jpeg', 'jpg') : '';
-    const requestedType = typeof type === 'string' ? type.trim().toLowerCase() : '';
-    const candidateType = requestedType || detectedExt || 'png';
-    const safeType = POSTIMAGES_ALLOWED_TYPES.has(candidateType) ? candidateType : 'png';
-
-    const base64Data = image.replace(/^data:image\/[a-zA-Z0-9+.-]+;base64,/, '').replace(/\s+/g, '');
-    if (!base64Data || !/^[A-Za-z0-9+/=]+$/.test(base64Data)) {
-      return res.status(400).json({
-        success: false,
-        error: 'Invalid base64 image payload.'
-      });
-    }
-
-    // Limit decoded upload size to ~30MB
-    if (base64Data.length > 42 * 1024 * 1024) {
-      return res.status(413).json({
-        success: false,
-        error: 'Image is too large for Postimages upload. Try reducing dimensions.'
-      });
-    }
-
-    const rawName = typeof name === 'string' ? name.trim() : '';
-    const safeName = rawName.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64) || 'gta-rp-chatlog';
 
     let result = null;
     let primaryError = '';
@@ -491,6 +537,7 @@ app.post('/api/upload-postimages', async (req, res) => {
     if (!result || !result.ok) {
       try {
         const anonResult = await uploadToPostimagesAnonymous({
+          binaryBuffer,
           base64Data,
           safeName,
           safeType

@@ -9179,6 +9179,10 @@
       }
       try {
         const res = await fetch("/api/postimages-status");
+        const ct = (res.headers.get("content-type") || "").toLowerCase();
+        if (!res.ok || !ct.includes("application/json")) {
+          throw new Error("NO_PROXY");
+        }
         const data = await res.json();
         const statusHtml = data.hasEnvKey
           ? `<span style="color: #00d984;">✓ Account key active on server</span>`
@@ -9190,7 +9194,9 @@
             : `<span style="color: #7dd3fc;">✓ Server proxy active (anonymous mode — add POSTIMAGES_API_KEY in secrets to link to your account)</span>`;
         }
       } catch {
-        if (uploadHostStatusBadge) uploadHostStatusBadge.textContent = "";
+        const warnHtml = `<span style="color: #f59e0b;">⚠ Server proxy unavailable on static hosting (use ImgBB)</span>`;
+        if (uploadHostStatusBadge) uploadHostStatusBadge.innerHTML = warnHtml;
+        if (postimagesModalStatus) postimagesModalStatus.innerHTML = warnHtml;
       }
     } else {
       if (uploadHostHelpText) {
@@ -9814,17 +9820,14 @@
         let deleteUrl = "";
 
         if (activeHost === "postimages") {
-          const dataUrl = await blobToDataUrl(blob);
           const proxyRes = await fetch("/api/upload-postimages", {
             method: "POST",
             headers: {
-              "Content-Type": "application/json"
+              "Content-Type": isGif ? "image/gif" : "image/png",
+              "X-Upload-Name": isGif ? "gta-rp-chatlog-gif" : "gta-rp-chatlog",
+              "X-Upload-Type": isGif ? "gif" : "png"
             },
-            body: JSON.stringify({
-              image: dataUrl,
-              name: isGif ? "gta-rp-chatlog-gif" : "gta-rp-chatlog",
-              type: isGif ? "gif" : "png"
-            })
+            body: blob
           });
 
           const rawText = await proxyRes.text();
@@ -9832,7 +9835,20 @@
           try {
             proxyData = JSON.parse(rawText);
           } catch {
-            throw new Error("Postimages upload proxy returned an unexpected response.");
+            if (proxyRes.status === 404 || proxyRes.status === 405) {
+              const staticErr = new Error(
+                "Postimages requires the Node.js server proxy (/api/upload-postimages), which isn't running on static hosting like GitHub Pages. Switch to ImgBB in Settings (works directly in the browser) or run the app with Node.js."
+              );
+              staticErr.isStaticHostProxyMissing = true;
+              throw staticErr;
+            }
+            if (proxyRes.status === 413) {
+              throw new Error("Image file is too large for the upload proxy (HTTP 413). Try reducing canvas dimensions.");
+            }
+            if (proxyRes.status === 502 || proxyRes.status === 503 || proxyRes.status === 504) {
+              throw new Error(`Postimages proxy timed out or couldn't reach Postimages (HTTP ${proxyRes.status}). Please try again.`);
+            }
+            throw new Error(`Postimages upload proxy returned HTTP ${proxyRes.status} (unexpected non-JSON response).`);
           }
 
           if (!proxyRes.ok || !proxyData || !proxyData.success) {
@@ -9913,7 +9929,10 @@
         }, 3200);
       } catch (err) {
         console.error(`${hostLabel} upload error:`, err);
-        showToast("error", `${hostLabel} Upload Error`, escapeHtml(err.message || "Failed to complete upload."));
+        const errorAction = err && err.isStaticHostProxyMissing
+          ? { text: "Switch to ImgBB", onClick: () => setSelectedUploadHost("imgbb") }
+          : null;
+        showToast("error", `${hostLabel} Upload Error`, escapeHtml(err.message || "Failed to complete upload."), null, errorAction);
         uploadImgbbButton.innerHTML = `<span>Upload Failed</span>`;
         setTimeout(() => {
           resetUploadBtn();
