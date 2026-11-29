@@ -3023,11 +3023,11 @@
 
     <div class="actions-group">
       <span class="actions-group-label">Export Image</span>
-      <button id="uploadImgbbButton" class="btn btn-imgbb" title="Upload screenshot to Postimages and copy direct .png/.gif link to clipboard (Ctrl+V)">
+      <button id="uploadImgbbButton" class="btn btn-imgbb" title="Instant upload (no API key needed) and copy direct .png/.gif link to clipboard (Ctrl+V)">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-        <span>Upload to Postimages</span>
+        <span>Upload Image</span>
       </button>
-      <button id="imgbbHelpButton" class="btn-icon-help" type="button" title="About Postimages direct uploads">?</button>
+      <button id="imgbbHelpButton" class="btn-icon-help" type="button" title="About instant uploads (i.nuuls.com)">?</button>
       <button id="copyPngButton" class="btn btn-export" title="Copy PNG to clipboard (transparent background if no background image is added)">Copy PNG</button>
       <button id="downloadPngButton" class="btn btn-export" title="Download PNG (transparent background if no background image is added)">Download PNG</button>
       <button id="downloadJpegButton" class="btn btn-export" title="Download JPEG">Download JPEG</button>
@@ -3095,19 +3095,19 @@
     </div>
   </div>
 
-  <!-- Postimages Info & Guide Modal -->
-  <div id="postimagesInfoModal" class="modal-backdrop" style="display: none;" role="dialog" aria-label="Postimages Upload Info">
+  <!-- Quick Upload (Nuuls) Info Modal -->
+  <div id="postimagesInfoModal" class="modal-backdrop" style="display: none;" role="dialog" aria-label="Quick Upload Info">
     <div class="modal-dialog">
       <div class="modal-header">
         <div class="modal-title">
           <span>☘</span>
-          <span>Postimages Direct Upload Info</span>
+          <span>Instant Upload (i.nuuls.com) Info</span>
         </div>
         <button type="button" id="closePostimagesInfoModalBtn" class="toast-close" title="Close modal (Esc)">&times;</button>
       </div>
       <div class="modal-body">
         <p style="color: #cccccc; line-height: 1.5; margin: 0;">
-          <strong>Postimages</strong> (<code>postimg.cc</code>) uploads are routed securely through this app's server proxy and automatically return direct <code>.png</code> (or <code>.gif</code>) hotlinks ready for GTA forums and <code>[IMG]</code> BBCode.
+          <strong>Quick Upload</strong> uploads your screenshot directly from your browser to <code>i.nuuls.com</code> with <strong>no account and no API key required</strong>, returning short direct <code>.png</code> (or <code>.gif</code>) links ready for GTA forums.
         </p>
 
         <div class="modal-step">
@@ -3115,7 +3115,7 @@
           <div class="modal-step-content">
             <div class="modal-step-title">One-Click Direct Forum Links</div>
             <div class="modal-step-desc">
-              Click <strong>Upload to Postimages</strong> to upload your rendered screenshot (including transparent PNGs and animated GIFs). The direct <code>i.postimg.cc/...</code> link is copied to your clipboard and saved to <strong>Uploaded Links</strong> so you can copy all links or <code>[IMG]</code> BBCode in chronological order.
+              Click <strong>Upload Image</strong> on any chatlog (supports static PNGs, transparent PNGs, and animated GIFs). The direct <code>https://i.nuuls.com/...png</code> link is copied straight to your clipboard and saved to <strong>Uploaded Links</strong>.
             </div>
           </div>
         </div>
@@ -3123,16 +3123,16 @@
         <div class="modal-step">
           <div class="modal-step-number">2</div>
           <div class="modal-step-content">
-            <div class="modal-step-title">Optional Account Key (Server Environment)</div>
+            <div class="modal-step-title">Collect All Links for Forums</div>
             <div class="modal-step-desc">
-              Uploads work out of the box via server proxy. To link uploads to your personal Postimages account, generate a key at <a href="https://postimages.org/login/api" target="_blank" rel="noopener noreferrer">postimages.org/login/api</a> and set <code>POSTIMAGES_API_KEY</code> in your app's environment secrets.
+              Click <strong>Uploaded Links</strong> in the top bar anytime to copy all your links in chronological order or copy them pre-formatted as <code>[IMG]url[/IMG]</code> BBCode.
             </div>
-            <div id="postimagesModalStatus" style="font-size: 11px; margin-top: 6px; color: #888888;"></div>
+            <div id="postimagesModalStatus" style="font-size: 11px; margin-top: 6px; color: #00d984;">✓ Ready — no API key or setup required</div>
           </div>
         </div>
 
         <div class="modal-tip-box">
-          💡 Want to switch back to <strong>ImgBB</strong>? Open <strong>⚙ Settings</strong> in the top right and choose your preferred Image Upload Host at any time.
+          💡 Prefer using your own <strong>ImgBB</strong> account? Open <strong>⚙ Settings</strong> in the top right and switch your Image Upload Host to ImgBB at any time.
         </div>
       </div>
       <div class="modal-footer">
@@ -3182,7 +3182,7 @@
         <div id="imgbbHistoryEmpty" style="display: none; text-align: center; padding: 32px 16px; color: #888888;">
           <div style="font-size: 28px; margin-bottom: 8px;">📤</div>
           <div style="font-weight: 600; color: #cccccc; margin-bottom: 4px;">No uploaded links yet</div>
-          <div style="font-size: 12px;">Click "Upload to ImgBB" or "Upload to Postimages" on any chatlog and your links will appear here.</div>
+          <div style="font-size: 12px;">Click "Upload Image" (or "Upload to ImgBB") on any chatlog and your links will appear here.</div>
         </div>
       </div>
       <div class="modal-footer" style="display: flex; justify-content: space-between; align-items: center;">
@@ -3366,23 +3366,23 @@
               <span id="uploadHostStatusBadge" class="settings-status-badge"></span>
             </div>
             <div class="upload-host-grid" role="radiogroup" aria-label="Image Upload Host">
-              <button type="button" id="uploadHostPostimagesBtn" class="upload-host-option active" data-host="postimages" role="radio" aria-checked="true">
+              <button type="button" id="uploadHostPostimagesBtn" class="upload-host-option active" data-host="nuuls" role="radio" aria-checked="true">
                 <div class="upload-host-option-header">
-                  <span>Postimages</span>
+                  <span>Nuuls (No Key)</span>
                   <span class="upload-host-check">✓ Active</span>
                 </div>
-                <div class="upload-host-option-sub">Server proxy · Direct .png / .gif forum links</div>
+                <div class="upload-host-option-sub">Instant upload · Zero setup · Direct .png / .gif links</div>
               </button>
               <button type="button" id="uploadHostImgbbBtn" class="upload-host-option" data-host="imgbb" role="radio" aria-checked="false">
                 <div class="upload-host-option-header">
                   <span>ImgBB</span>
                   <span class="upload-host-check">✓ Active</span>
                 </div>
-                <div class="upload-host-option-sub">Direct browser upload via ImgBB API key</div>
+                <div class="upload-host-option-sub">Direct browser upload via your ImgBB API key</div>
               </button>
             </div>
             <div id="uploadHostHelpText" class="settings-help-text">
-              Both hosts save direct links into <strong>Uploaded Links</strong> so you can copy all links or <code>[IMG]</code> BBCode for forum posts.
+              Both hosts upload directly from your browser and save links into <strong>Uploaded Links</strong> so you can copy all links or <code>[IMG]</code> BBCode for forum posts.
             </div>
           </div>
         </div>
@@ -8232,8 +8232,8 @@
     }
 
     if (hasActiveGifLayer()) {
-      const hostLabel = (typeof getSelectedUploadHost === "function" && getSelectedUploadHost() === "postimages") ? "Postimages" : "ImgBB";
-      showToast("info", "Copied PNG Frame to Clipboard", `Note: Your browser clipboard only accepts static PNG format. To save or share the animated GIF, use Download GIF or Upload to ${hostLabel}!`);
+      const uploadAction = (typeof getSelectedUploadHost === "function" && getSelectedUploadHost() === "imgbb") ? "Upload to ImgBB" : "Upload Image";
+      showToast("info", "Copied PNG Frame to Clipboard", `Note: Your browser clipboard only accepts static PNG format. To save or share the animated GIF, use Download GIF or ${uploadAction}!`);
     }
   }
 
@@ -9118,7 +9118,7 @@
     return "";
   }
 
-  // Image Upload Host Preference Manager (ImgBB vs Postimages)
+  // Image Upload Host Preference Manager (Nuuls zero-setup default vs ImgBB)
   const UPLOAD_HOST_STORAGE_KEY = "gtarp_chatlog_upload_host_v1";
   const uploadHostImgbbBtn = document.getElementById("uploadHostImgbbBtn");
   const uploadHostPostimagesBtn = document.getElementById("uploadHostPostimagesBtn");
@@ -9137,66 +9137,52 @@
       const saved = (localStorage.getItem(UPLOAD_HOST_STORAGE_KEY) || "").trim().toLowerCase();
       if (saved === "imgbb") return "imgbb";
     } catch {}
-    return "postimages";
+    return "nuuls";
   }
 
   function getUploadHostLabel(host = getSelectedUploadHost()) {
-    return host === "postimages" ? "Postimages" : "ImgBB";
+    return host === "imgbb" ? "ImgBB" : "Nuuls";
   }
 
   function syncUploadHostUI() {
     const host = getSelectedUploadHost();
-    const isPostimages = host === "postimages";
+    const isNuuls = host !== "imgbb";
 
     if (uploadHostImgbbBtn) {
-      uploadHostImgbbBtn.classList.toggle("active", !isPostimages);
-      uploadHostImgbbBtn.setAttribute("aria-checked", !isPostimages ? "true" : "false");
+      uploadHostImgbbBtn.classList.toggle("active", !isNuuls);
+      uploadHostImgbbBtn.setAttribute("aria-checked", !isNuuls ? "true" : "false");
     }
     if (uploadHostPostimagesBtn) {
-      uploadHostPostimagesBtn.classList.toggle("active", isPostimages);
-      uploadHostPostimagesBtn.setAttribute("aria-checked", isPostimages ? "true" : "false");
+      uploadHostPostimagesBtn.classList.toggle("active", isNuuls);
+      uploadHostPostimagesBtn.setAttribute("aria-checked", isNuuls ? "true" : "false");
     }
 
     if (uploadImgbbButton && !uploadImgbbButton.disabled) {
-      uploadImgbbButton.innerHTML = `${UPLOAD_ICON_SVG}<span>Upload to ${getUploadHostLabel(host)}</span>`;
-      uploadImgbbButton.title = isPostimages
-        ? "Upload screenshot to Postimages and copy direct .png/.gif link to clipboard (Ctrl+V)"
+      uploadImgbbButton.innerHTML = isNuuls
+        ? `${UPLOAD_ICON_SVG}<span>Upload Image</span>`
+        : `${UPLOAD_ICON_SVG}<span>Upload to ImgBB</span>`;
+      uploadImgbbButton.title = isNuuls
+        ? "Instant upload via i.nuuls.com (no API key needed) and copy direct .png/.gif link to clipboard (Ctrl+V)"
         : "Upload screenshot to ImgBB and copy direct link to clipboard (Ctrl+V)";
     }
 
     if (imgbbHelpButton) {
-      imgbbHelpButton.title = isPostimages
-        ? "About Postimages direct uploads"
+      imgbbHelpButton.title = isNuuls
+        ? "About instant uploads (i.nuuls.com)"
         : "How to get free ImgBB API key";
     }
   }
 
   async function refreshUploadHostStatusDisplay() {
     const host = getSelectedUploadHost();
-    if (host === "postimages") {
+    if (host !== "imgbb") {
       if (uploadHostHelpText) {
-        uploadHostHelpText.innerHTML = `Uploads go through the app server proxy and return direct <code>i.postimg.cc</code> <code>.png</code> / <code>.gif</code> links into <strong>Uploaded Links</strong> for easy forum pasting.`;
+        uploadHostHelpText.innerHTML = `Uploads directly from your browser to <code>i.nuuls.com</code> with <strong>no API key needed</strong>, saving direct <code>.png</code> / <code>.gif</code> links into <strong>Uploaded Links</strong> for forums.`;
       }
-      try {
-        const res = await fetch("/api/postimages-status");
-        const ct = (res.headers.get("content-type") || "").toLowerCase();
-        if (!res.ok || !ct.includes("application/json")) {
-          throw new Error("NO_PROXY");
-        }
-        const data = await res.json();
-        const statusHtml = data.hasEnvKey
-          ? `<span style="color: #00d984;">✓ Account key active on server</span>`
-          : `<span style="color: #7dd3fc;">✓ Ready via server proxy</span>`;
-        if (uploadHostStatusBadge) uploadHostStatusBadge.innerHTML = statusHtml;
-        if (postimagesModalStatus) {
-          postimagesModalStatus.innerHTML = data.hasEnvKey
-            ? `<span style="color: #00d984;">✓ POSTIMAGES_API_KEY is configured in app environment</span>`
-            : `<span style="color: #7dd3fc;">✓ Server proxy active (anonymous mode — add POSTIMAGES_API_KEY in secrets to link to your account)</span>`;
-        }
-      } catch {
-        const warnHtml = `<span style="color: #f59e0b;">⚠ Server proxy unavailable on static hosting (use ImgBB)</span>`;
-        if (uploadHostStatusBadge) uploadHostStatusBadge.innerHTML = warnHtml;
-        if (postimagesModalStatus) postimagesModalStatus.innerHTML = warnHtml;
+      const readyHtml = `<span style="color: #00d984;">✓ Ready (no key needed)</span>`;
+      if (uploadHostStatusBadge) uploadHostStatusBadge.innerHTML = readyHtml;
+      if (postimagesModalStatus) {
+        postimagesModalStatus.innerHTML = `<span style="color: #00d984;">✓ Ready — uploads directly from your browser with no API key required</span>`;
       }
     } else {
       if (uploadHostHelpText) {
@@ -9209,6 +9195,8 @@
       }
       try {
         const res = await fetch("/api/imgbb-status");
+        const ct = (res.headers.get("content-type") || "").toLowerCase();
+        if (!res.ok || !ct.includes("application/json")) throw new Error("static");
         const data = await res.json();
         if (uploadHostStatusBadge) {
           uploadHostStatusBadge.innerHTML = data.hasEnvKey
@@ -9216,13 +9204,15 @@
             : `<span style="color: #f59e0b;">API key needed (click ? next to Upload)</span>`;
         }
       } catch {
-        if (uploadHostStatusBadge) uploadHostStatusBadge.textContent = "";
+        if (uploadHostStatusBadge) {
+          uploadHostStatusBadge.innerHTML = `<span style="color: #f59e0b;">API key needed (click ? next to Upload)</span>`;
+        }
       }
     }
   }
 
   function setSelectedUploadHost(host) {
-    const normalized = host === "imgbb" ? "imgbb" : "postimages";
+    const normalized = host === "imgbb" ? "imgbb" : "nuuls";
     try {
       localStorage.setItem(UPLOAD_HOST_STORAGE_KEY, normalized);
     } catch (e) {
@@ -9247,7 +9237,7 @@
     uploadHostImgbbBtn.addEventListener("click", () => setSelectedUploadHost("imgbb"));
   }
   if (uploadHostPostimagesBtn) {
-    uploadHostPostimagesBtn.addEventListener("click", () => setSelectedUploadHost("postimages"));
+    uploadHostPostimagesBtn.addEventListener("click", () => setSelectedUploadHost("nuuls"));
   }
   if (closePostimagesInfoModalBtn) {
     closePostimagesInfoModalBtn.addEventListener("click", closePostimagesInfoModal);
@@ -9299,6 +9289,8 @@
     }
     try {
       const res = await fetch("/api/imgbb-status");
+      const ct = (res.headers.get("content-type") || "").toLowerCase();
+      if (!res.ok || !ct.includes("application/json")) throw new Error("static");
       const statusData = await res.json();
       if (statusData.hasEnvKey) {
         imgbbKeyStatus.innerHTML = `<span style="color: #00d984;">✓ Key is configured in app environment</span>`;
@@ -9306,16 +9298,16 @@
         imgbbKeyStatus.innerHTML = `<span style="color: #f59e0b;">⚠️ No key found. Follow the 3 steps above to add one.</span>`;
       }
     } catch {
-      imgbbKeyStatus.innerHTML = "";
+      imgbbKeyStatus.innerHTML = `<span style="color: #f59e0b;">⚠️ No key found. Follow the 3 steps above to add one.</span>`;
     }
   }
 
   if (imgbbHelpButton) {
     imgbbHelpButton.addEventListener("click", () => {
-      if (getSelectedUploadHost() === "postimages") {
-        openPostimagesInfoModal();
-      } else {
+      if (getSelectedUploadHost() === "imgbb") {
         openImgbbModal();
+      } else {
+        openPostimagesInfoModal();
       }
     });
   }
@@ -9478,12 +9470,17 @@
       const safeTime = escapeHtml(item.timeFormatted || "Recent upload");
       const safeUrlEsc = escapeHtml(safeUrl);
       const safeThumbEsc = escapeHtml(safeThumb);
+      const isNuulsItem =
+        item.provider === "nuuls" ||
+        (safeUrl && safeUrl.includes("i.nuuls.com"));
       const isPostimagesItem =
         item.provider === "postimages" ||
         (safeUrl && (safeUrl.includes("postimg.cc") || safeUrl.includes("postimages.org") || safeUrl.includes("postimage.org")));
-      const providerBadgeHtml = isPostimagesItem
-        ? `<span class="upload-provider-badge postimages">Postimages</span>`
-        : `<span class="upload-provider-badge imgbb">ImgBB</span>`;
+      const providerBadgeHtml = isNuulsItem
+        ? `<span class="upload-provider-badge postimages">Nuuls</span>`
+        : isPostimagesItem
+          ? `<span class="upload-provider-badge postimages">Postimages</span>`
+          : `<span class="upload-provider-badge imgbb">ImgBB</span>`;
       const isGifItem = item.isGif || (safeUrl && safeUrl.toLowerCase().includes(".gif"));
       return `
       <div class="imgbb-history-item" data-id="${safeId}">
@@ -9748,7 +9745,7 @@
       uploadImgbbButton.disabled = true;
       uploadImgbbButton.innerHTML = `
         <svg class="spin-anim" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" stroke-dasharray="32" stroke-linecap="round"></circle></svg>
-        <span>Uploading to ${hostLabel}...</span>
+        <span>${activeHost === "imgbb" ? "Uploading to ImgBB..." : "Uploading Image..."}</span>
       `;
 
       try {
@@ -9759,9 +9756,12 @@
           if (!keyToUse) {
             try {
               const keyRes = await fetch("/api/imgbb-key");
-              const keyData = await keyRes.json();
-              if (keyData?.apiKey) {
-                keyToUse = keyData.apiKey.trim();
+              const ct = (keyRes.headers.get("content-type") || "").toLowerCase();
+              if (keyRes.ok && ct.includes("application/json")) {
+                const keyData = await keyRes.json();
+                if (keyData?.apiKey) {
+                  keyToUse = keyData.apiKey.trim();
+                }
               }
             } catch (e) {
               console.warn("Could not check server for environment key:", e);
@@ -9773,9 +9773,9 @@
             showToast(
               "error",
               "ImgBB API Key Required",
-              "An API key is required to upload directly to ImgBB. Create a free account at <strong>imgbb.com</strong>, navigate to <strong>api.imgbb.com</strong>, and enter your key — or switch to <strong>Postimages</strong> in Settings.",
+              "An API key is required to upload to ImgBB. Enter your key from <strong>api.imgbb.com</strong> — or switch to <strong>Nuuls (No Key)</strong> in Settings for instant uploads.",
               null,
-              { text: "Open Setup Guide", onClick: openImgbbModal }
+              { text: "Switch to Nuuls", onClick: () => { closeImgbbModal(); setSelectedUploadHost("nuuls"); } }
             );
             resetUploadBtn();
             return;
@@ -9801,7 +9801,7 @@
           });
           uploadImgbbButton.innerHTML = `
             <svg class="spin-anim" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" stroke-dasharray="32" stroke-linecap="round"></circle></svg>
-            <span>Uploading GIF to ${hostLabel}...</span>
+            <span>${activeHost === "imgbb" ? "Uploading GIF to ImgBB..." : "Uploading GIF..."}</span>
           `;
           filename = "chatlog.gif";
         } else {
@@ -9814,50 +9814,40 @@
           });
         }
 
-        // 3. Perform upload via selected host
+        // 3. Perform direct browser upload via selected host (works on GitHub Pages with zero backend)
         let uploadedUrl = "";
         let thumbUrl = "";
         let deleteUrl = "";
 
-        if (activeHost === "postimages") {
-          const proxyRes = await fetch("/api/upload-postimages", {
+        if (activeHost !== "imgbb") {
+          const fd = new FormData();
+          fd.append("file", blob, filename);
+
+          const nuulsRes = await fetch("https://i.nuuls.com/upload", {
             method: "POST",
-            headers: {
-              "Content-Type": isGif ? "image/gif" : "image/png",
-              "X-Upload-Name": isGif ? "gta-rp-chatlog-gif" : "gta-rp-chatlog",
-              "X-Upload-Type": isGif ? "gif" : "png"
-            },
-            body: blob
+            body: fd
           });
 
-          const rawText = await proxyRes.text();
-          let proxyData = null;
-          try {
-            proxyData = JSON.parse(rawText);
-          } catch {
-            if (proxyRes.status === 404 || proxyRes.status === 405) {
-              const staticErr = new Error(
-                "Postimages requires the Node.js server proxy (/api/upload-postimages), which isn't running on static hosting like GitHub Pages. Switch to ImgBB in Settings (works directly in the browser) or run the app with Node.js."
-              );
-              staticErr.isStaticHostProxyMissing = true;
-              throw staticErr;
-            }
-            if (proxyRes.status === 413) {
-              throw new Error("Image file is too large for the upload proxy (HTTP 413). Try reducing canvas dimensions.");
-            }
-            if (proxyRes.status === 502 || proxyRes.status === 503 || proxyRes.status === 504) {
-              throw new Error(`Postimages proxy timed out or couldn't reach Postimages (HTTP ${proxyRes.status}). Please try again.`);
-            }
-            throw new Error(`Postimages upload proxy returned HTTP ${proxyRes.status} (unexpected non-JSON response).`);
+          const rawText = (await nuulsRes.text()).trim();
+          if (!nuulsRes.ok) {
+            throw new Error(`Upload failed (Status ${nuulsRes.status}). Try again or switch to ImgBB in Settings.`);
           }
 
-          if (!proxyRes.ok || !proxyData || !proxyData.success) {
-            throw new Error(proxyData?.error || `Postimages upload failed (Status ${proxyRes.status})`);
+          const candidateUrl = sanitizeHttpUrl(rawText);
+          let isValidNuulsUrl = false;
+          if (candidateUrl) {
+            try {
+              const parsed = new URL(candidateUrl);
+              isValidNuulsUrl = parsed.protocol === "https:" && parsed.hostname.toLowerCase() === "i.nuuls.com";
+            } catch {}
+          }
+          if (!isValidNuulsUrl) {
+            throw new Error("Image host returned an unexpected response. Try again or switch to ImgBB in Settings.");
           }
 
-          uploadedUrl = sanitizeHttpUrl(proxyData.url || proxyData.display_url || proxyData.viewer_url);
-          thumbUrl = sanitizeHttpUrl(proxyData.thumb_url || proxyData.display_url || uploadedUrl) || uploadedUrl;
-          deleteUrl = sanitizeHttpUrl(proxyData.delete_url || "");
+          uploadedUrl = candidateUrl;
+          thumbUrl = candidateUrl;
+          deleteUrl = "";
         } else {
           // Upload directly to ImgBB from browser (ImgBB allows CORS & accepts user residential IP)
           const fd = new FormData();
@@ -9918,7 +9908,7 @@
         const safeEscapedUrl = escapeHtml(uploadedUrl);
         showToast(
           "success",
-          isGif ? `Uploaded Animated GIF to ${hostLabel}!` : `Uploaded to ${hostLabel} & Copied!`,
+          isGif ? "Uploaded Animated GIF & Copied!" : "Image Uploaded & Copied!",
           `${isGif ? "Animated GIF" : "Image"} uploaded successfully! Direct link copied to clipboard for Ctrl+V: <a href="${safeEscapedUrl}" target="_blank" rel="noopener noreferrer" class="toast-link">${safeEscapedUrl}</a>`,
           uploadedUrl,
           { text: "View Links 🔗", onClick: openImgbbHistoryModal }
@@ -9929,10 +9919,10 @@
         }, 3200);
       } catch (err) {
         console.error(`${hostLabel} upload error:`, err);
-        const errorAction = err && err.isStaticHostProxyMissing
+        const errorAction = activeHost !== "imgbb"
           ? { text: "Switch to ImgBB", onClick: () => setSelectedUploadHost("imgbb") }
           : null;
-        showToast("error", `${hostLabel} Upload Error`, escapeHtml(err.message || "Failed to complete upload."), null, errorAction);
+        showToast("error", "Upload Error", escapeHtml(err.message || "Failed to complete upload."), null, errorAction);
         uploadImgbbButton.innerHTML = `<span>Upload Failed</span>`;
         setTimeout(() => {
           resetUploadBtn();
