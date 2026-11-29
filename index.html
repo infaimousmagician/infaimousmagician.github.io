@@ -1728,11 +1728,10 @@
     background: var(--text-bg-color, rgba(0, 0, 0, 1));
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
-    text-shadow: var(--chat-text-shadow,
-      -1px -1px 0 rgba(0,0,0,0.6),
-       1px -1px 0 rgba(0,0,0,0.6),
-      -1px  1px 0 rgba(0,0,0,0.6),
-       1px  1px 0 rgba(0,0,0,0.6));
+    paint-order: stroke fill;
+    stroke-linejoin: round;
+    -webkit-text-stroke: var(--chat-text-stroke, 1.5px rgba(0, 0, 0, 0.88));
+    text-shadow: var(--chat-text-shadow, none);
   }
 
   .no-text-background .text-bg {
@@ -1754,12 +1753,16 @@
     filter: none;
     background: #000000 !important;
     color: transparent !important;
+    -webkit-text-stroke: 0 transparent !important;
+    text-shadow: none !important;
     border-radius: 2px;
     box-shadow: 0 0 0 1px #000000;
   }
 
   .preview-box.censor-redact .blurred-text * {
     color: transparent !important;
+    -webkit-text-stroke: 0 transparent !important;
+    text-shadow: none !important;
     visibility: hidden;
   }
 
@@ -4670,43 +4673,28 @@
     return { style, thickness: Math.max(0.5, Math.min(thickness, 10)) };
   }
 
+  function getComputedChatTextStroke() {
+    const { style, thickness } = getOutlineSettings();
+    if (style === "stroke" || style === "both") {
+      return `${thickness.toFixed(1)}px rgba(0,0,0,0.88)`;
+    }
+    return "0px transparent";
+  }
+
   function getComputedChatTextShadow() {
     const { style, thickness } = getOutlineSettings();
-    const t = thickness.toFixed(1) + "px";
-    const negT = (-thickness).toFixed(1) + "px";
 
-    if (style === "none") {
-      return "none";
-    }
-    if (style === "stroke") {
-      return `
-        ${negT} ${negT} 0 rgba(0,0,0,0.88),
-        ${t} ${negT} 0 rgba(0,0,0,0.88),
-        ${negT} ${t} 0 rgba(0,0,0,0.88),
-        ${t} ${t} 0 rgba(0,0,0,0.88)
-      `;
-    }
-    if (style === "shadow") {
-      const shadowOffset = Math.max(1, thickness).toFixed(1) + "px";
+    if (style === "shadow" || style === "both") {
+      const shadowOffset = thickness.toFixed(1) + "px";
       const shadowBlur = Math.max(2, thickness * 1.6).toFixed(1) + "px";
       return `${shadowOffset} ${shadowOffset} ${shadowBlur} rgba(0,0,0,0.95)`;
-    }
-    if (style === "both") {
-      const shadowOffset = (thickness * 1.4).toFixed(1) + "px";
-      const shadowBlur = (thickness * 2).toFixed(1) + "px";
-      return `
-        ${negT} ${negT} 0 rgba(0,0,0,0.88),
-        ${t} ${negT} 0 rgba(0,0,0,0.88),
-        ${negT} ${t} 0 rgba(0,0,0,0.88),
-        ${t} ${t} 0 rgba(0,0,0,0.88),
-        ${shadowOffset} ${shadowOffset} ${shadowBlur} rgba(0,0,0,0.95)
-      `;
     }
     return "none";
   }
 
   function applyOutlineStyleToElement(el) {
     if (!el) return;
+    el.style.setProperty("--chat-text-stroke", getComputedChatTextStroke());
     el.style.setProperty("--chat-text-shadow", getComputedChatTextShadow());
   }
 
