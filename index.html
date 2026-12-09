@@ -17,10 +17,15 @@
 <script src="/vendor/gif-bundle.js"></script>
 <script>
   try {
-    if (localStorage.getItem("gtarp_chatlog_theme_v1") === "vice-city") {
+    const savedTheme = localStorage.getItem("gtarp_chatlog_theme_v2");
+    if (savedTheme === "vice-city") {
       document.documentElement.classList.add("theme-vice-city");
+    } else if (savedTheme !== "classic") {
+      document.documentElement.classList.add("theme-christmas");
     }
-  } catch (e) {}
+  } catch (e) {
+    document.documentElement.classList.add("theme-christmas");
+  }
 </script>
 <style>
   :root {
@@ -3194,6 +3199,1225 @@
   html.theme-vice-city .devlog-footer-note {
     color: #9d87be;
   }
+
+  /* Multi-Screenshot Scene Queue */
+  .scene-queue-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 4px;
+    border: 1px solid #383838;
+    background: #232323;
+    color: #d8d8d8;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+    transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+  }
+
+  .scene-queue-toggle-btn:hover {
+    background: #303030;
+    border-color: #555555;
+    color: #ffffff;
+  }
+
+  .scene-queue-toggle-btn.is-active,
+  .scene-queue-toggle-btn.has-queue {
+    background: var(--accent-bg);
+    border-color: var(--accent-border);
+    color: var(--accent);
+  }
+
+  .scene-queue-drawer {
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 12px;
+    background: #121212;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+    transition: background 0.14s ease, border-color 0.14s ease;
+  }
+
+  .scene-queue-drawer.is-open {
+    display: flex;
+  }
+
+  .scene-queue-drawer.is-dragover {
+    background: var(--accent-bg);
+    border-bottom-color: var(--accent);
+  }
+
+  .scene-queue-setup,
+  .scene-queue-active {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .scene-queue-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11.5px;
+  }
+
+  .scene-queue-heading {
+    font-weight: 600;
+    color: #e6e6e6;
+  }
+
+  .scene-queue-meta {
+    font-size: 11px;
+    color: #8f8f8f;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  textarea.scene-queue-textarea {
+    flex: none;
+    width: 100%;
+    height: 104px;
+    min-height: 74px;
+    max-height: 220px;
+    resize: vertical;
+    background: #0b0b0b;
+    border: 1px solid #2d2d2d;
+    border-radius: 6px;
+    padding: 8px 10px;
+    color: #e6e6e6;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 12px;
+    line-height: 1.45;
+    box-sizing: border-box;
+  }
+
+  textarea.scene-queue-textarea:focus {
+    border-color: var(--accent);
+    outline: none;
+  }
+
+  .scene-queue-controls-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .scene-queue-split-group,
+  .scene-queue-actions-group,
+  .scene-queue-nav-group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+
+  .scene-queue-select {
+    background: #1b1b1b;
+    border: 1px solid #353535;
+    border-radius: 5px;
+    color: #e8e8e8;
+    font-size: 11.5px;
+    padding: 4px 7px;
+    outline: none;
+    cursor: pointer;
+  }
+
+  .scene-queue-select:focus {
+    border-color: var(--accent);
+  }
+
+  .scene-queue-num {
+    width: 44px;
+    background: #1b1b1b;
+    border: 1px solid #353535;
+    border-radius: 5px;
+    color: #f0f0f0;
+    font-size: 11.5px;
+    padding: 4px 6px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    outline: none;
+  }
+
+  .scene-queue-num:focus {
+    border-color: var(--accent);
+  }
+
+  .scene-queue-preset-group {
+    display: inline-flex;
+    align-items: center;
+    background: #1a1a1a;
+    border: 1px solid #2e2e2e;
+    border-radius: 5px;
+    padding: 1px;
+    gap: 1px;
+  }
+
+  .scene-queue-preset-btn {
+    border: none;
+    background: transparent;
+    color: #9e9e9e;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+    transition: background 0.12s ease, color 0.12s ease;
+  }
+
+  .scene-queue-preset-btn:hover {
+    color: #ffffff;
+    background: #2a2a2a;
+  }
+
+  .scene-queue-preset-btn.is-selected {
+    background: var(--accent-bg);
+    color: var(--accent);
+  }
+
+  .scene-queue-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 5px;
+    border: 1px solid #353535;
+    background: #1f1f1f;
+    color: #dcdcdc;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+  }
+
+  .scene-queue-btn:hover:not(:disabled) {
+    background: #2c2c2c;
+    border-color: #525252;
+    color: #ffffff;
+  }
+
+  .scene-queue-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .scene-queue-btn.is-primary {
+    background: var(--accent-dark);
+    border-color: var(--accent-border);
+    color: #ffffff;
+  }
+
+  .scene-queue-btn.is-primary:hover:not(:disabled) {
+    background: var(--accent);
+    color: #0b1611;
+  }
+
+  .scene-queue-btn.is-danger:hover:not(:disabled) {
+    background: rgba(220, 53, 69, 0.2);
+    border-color: rgba(220, 53, 69, 0.55);
+    color: #ff8b94;
+  }
+
+  .scene-queue-counter {
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffffff;
+    font-variant-numeric: tabular-nums;
+    padding: 0 4px;
+    white-space: nowrap;
+  }
+
+  .scene-queue-progress {
+    font-size: 11px;
+    color: #929292;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .scene-queue-strip-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .scene-queue-shot-strip {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .scene-queue-shot-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    border-radius: 4px;
+    border: 1px solid #2e2e2e;
+    background: #1b1b1b;
+    color: #b4b4b4;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+    transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+  }
+
+  .scene-queue-shot-btn:hover {
+    background: #272727;
+    border-color: #4a4a4a;
+    color: #ffffff;
+  }
+
+  .scene-queue-shot-btn.is-current {
+    background: var(--accent-bg);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
+  .scene-queue-shot-btn.is-done {
+    color: #7ee2b8;
+    border-color: rgba(0, 217, 132, 0.35);
+  }
+
+  .scene-queue-shot-btn.is-current.is-done {
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+
+  .scene-queue-shot-check {
+    font-size: 10px;
+    color: var(--accent);
+  }
+
+  .scene-queue-shot-bg-mark {
+    font-size: 9.5px;
+    opacity: 0.72;
+  }
+
+  .scene-queue-sub-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 6px;
+    border-top: 1px solid #222222;
+    font-size: 11px;
+  }
+
+  .scene-queue-bg-label {
+    color: #8f8f8f;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+  }
+
+  .scene-queue-boundary-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .scene-queue-micro-btn {
+    border: 1px solid #2e2e2e;
+    background: #1a1a1a;
+    color: #bcbcbc;
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+  }
+
+  .scene-queue-micro-btn:hover:not(:disabled) {
+    background: #282828;
+    border-color: #4a4a4a;
+    color: #ffffff;
+  }
+
+  .scene-queue-micro-btn:disabled {
+    opacity: 0.32;
+    cursor: not-allowed;
+  }
+
+  /* Vice City Theme Overrides for Scene Queue */
+  html.theme-vice-city .scene-queue-toggle-btn {
+    background: #221538;
+    border-color: #3f2a63;
+    color: #e9d9ff;
+  }
+
+  html.theme-vice-city .scene-queue-toggle-btn:hover {
+    background: #322052;
+    border-color: #ff6eb4;
+    color: #ffffff;
+  }
+
+  html.theme-vice-city .scene-queue-toggle-btn.is-active,
+  html.theme-vice-city .scene-queue-toggle-btn.has-queue {
+    background: rgba(255, 79, 163, 0.18);
+    border-color: rgba(255, 110, 180, 0.65);
+    color: #ff8cc6;
+  }
+
+  html.theme-vice-city .scene-queue-drawer {
+    background: #130b22;
+    border-bottom-color: #332050;
+  }
+
+  html.theme-vice-city textarea.scene-queue-textarea {
+    background: #0d0718;
+    border-color: #392559;
+    color: #f3e8ff;
+  }
+
+  html.theme-vice-city .scene-queue-select,
+  html.theme-vice-city .scene-queue-num,
+  html.theme-vice-city .scene-queue-btn,
+  html.theme-vice-city .scene-queue-shot-btn,
+  html.theme-vice-city .scene-queue-micro-btn {
+    background: #1e1333;
+    border-color: #3b275c;
+    color: #e6d6fa;
+  }
+
+  html.theme-vice-city .scene-queue-preset-group {
+    background: #1a102c;
+    border-color: #352352;
+  }
+
+  html.theme-vice-city .scene-queue-btn:hover:not(:disabled),
+  html.theme-vice-city .scene-queue-shot-btn:hover,
+  html.theme-vice-city .scene-queue-micro-btn:hover:not(:disabled) {
+    background: #2d1d4a;
+    border-color: #ff6eb4;
+    color: #ffffff;
+  }
+
+  html.theme-vice-city .scene-queue-btn.is-primary {
+    background: #b82975;
+    border-color: #ff6eb4;
+    color: #ffffff;
+  }
+
+  html.theme-vice-city .scene-queue-btn.is-primary:hover:not(:disabled) {
+    background: #ff4fa3;
+    color: #ffffff;
+  }
+
+  html.theme-vice-city .scene-queue-shot-btn.is-done {
+    color: #5cf5ff;
+    border-color: rgba(53, 242, 255, 0.4);
+  }
+
+  html.theme-vice-city .scene-queue-shot-btn.is-current {
+    background: rgba(255, 79, 163, 0.22);
+    border-color: #ff6eb4;
+    color: #ffffff;
+  }
+
+  html.theme-vice-city .scene-queue-sub-row {
+    border-top-color: #2b1b45;
+  }
+
+  html.theme-vice-city .scene-queue-meta,
+  html.theme-vice-city .scene-queue-progress,
+  html.theme-vice-city .scene-queue-bg-label {
+    color: #a992c9;
+  }
+
+  /* ==========================================
+     THEMES DROPDOWN MENU
+     ========================================== */
+  .theme-dropdown {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .theme-switch-caret {
+    font-size: 10px;
+    opacity: 0.85;
+    margin-left: 1px;
+    transition: transform 0.16s ease;
+    line-height: 1;
+  }
+
+  .theme-switch-btn[aria-expanded="true"] .theme-switch-caret {
+    transform: rotate(180deg);
+  }
+
+  .theme-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 7px);
+    right: 0;
+    min-width: 232px;
+    background: #181818;
+    border: 1px solid #353535;
+    border-radius: 10px;
+    padding: 6px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.72);
+    z-index: 2500;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    animation: fadeInModal 0.14s ease;
+  }
+
+  .theme-dropdown-item {
+    width: 100%;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #e6e6e6;
+    border-radius: 7px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.13s ease, border-color 0.13s ease, color 0.13s ease;
+  }
+
+  .theme-dropdown-item:hover,
+  .theme-dropdown-item:focus-visible {
+    background: #242424;
+    border-color: #3d3d3d;
+    color: #ffffff;
+    outline: none;
+  }
+
+  .theme-dropdown-item.is-selected {
+    background: var(--accent-bg);
+    border-color: var(--accent-border);
+    color: #ffffff;
+  }
+
+  .theme-swatch {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.18);
+  }
+
+  .theme-swatch-classic {
+    background: linear-gradient(135deg, #009E60 0%, #004d2e 55%, #181818 100%);
+  }
+
+  .theme-swatch-vice {
+    background: linear-gradient(135deg, #ff4fa3 0%, #7d1970 55%, #18d4e8 100%);
+  }
+
+  .theme-swatch-christmas {
+    background: linear-gradient(135deg, #d93848 0%, #19593c 58%, #f2c86b 100%);
+  }
+
+  .theme-item-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .theme-item-name {
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: inherit;
+  }
+
+  .theme-item-desc {
+    font-size: 11px;
+    line-height: 1.2;
+    color: #9a9a9a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .theme-item-check {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    opacity: 0;
+    flex-shrink: 0;
+  }
+
+  .theme-dropdown-item.is-selected .theme-item-check {
+    opacity: 1;
+  }
+
+  html.theme-vice-city .theme-dropdown-menu {
+    background: #170f28;
+    border-color: #432c69;
+    box-shadow: 0 14px 36px rgba(10, 4, 22, 0.85), 0 0 18px rgba(255, 79, 163, 0.14);
+  }
+
+  html.theme-vice-city .theme-dropdown-item:hover,
+  html.theme-vice-city .theme-dropdown-item:focus-visible {
+    background: #25173e;
+    border-color: #553885;
+  }
+
+  html.theme-vice-city .theme-item-desc {
+    color: #b49fd2;
+  }
+
+  /* ==========================================
+     CHRISTMAS THEME (Midnight Pine, Crimson & Falling Snow)
+     ========================================== */
+  .christmas-snow-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 900;
+    display: none;
+  }
+
+  html.theme-christmas .christmas-snow-canvas {
+    display: block;
+  }
+
+  html.theme-christmas {
+    --page-bg: #08120e;
+    --panel-bg: #0f1e18;
+    --panel-bg-soft: #152a22;
+    --border: #264538;
+    --text: #f2f8f5;
+    --muted: #9ebcb0;
+    --accent: #d93848;
+    --accent-hover: #ef4b5b;
+    --accent-dark: #6b1722;
+    --accent-dark-hover: #8a1f2d;
+    --accent-border: #bf2e3d;
+    --accent-bg: rgba(217, 56, 72, 0.18);
+    --accent-glow: rgba(217, 56, 72, 0.34);
+  }
+
+  html.theme-christmas header {
+    background: linear-gradient(115deg, #4f111a 0%, #751a27 38%, #164431 76%, #0c2c1f 100%);
+    border-bottom: 1px solid #d4a84f;
+    box-shadow: 0 2px 18px rgba(212, 168, 79, 0.18);
+  }
+
+  html.theme-christmas header h1 {
+    color: #ffffff;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+  }
+
+  html.theme-christmas header span {
+    color: #fae3b0;
+  }
+
+  html.theme-christmas .theme-switch-btn {
+    background: rgba(15, 42, 31, 0.84);
+    border-color: rgba(242, 200, 107, 0.62);
+    color: #fff3d4;
+    box-shadow: 0 0 12px rgba(242, 200, 107, 0.18);
+  }
+
+  html.theme-christmas .theme-switch-btn:hover {
+    background: rgba(117, 26, 39, 0.9);
+    border-color: #f4cf7b;
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(242, 200, 107, 0.3);
+  }
+
+  html.theme-christmas .theme-dropdown-menu {
+    background: #10211a;
+    border-color: #2f5445;
+    box-shadow: 0 14px 36px rgba(3, 10, 7, 0.85), 0 0 16px rgba(212, 168, 79, 0.12);
+  }
+
+  html.theme-christmas .theme-dropdown-item:hover,
+  html.theme-christmas .theme-dropdown-item:focus-visible {
+    background: #183127;
+    border-color: #3d6b57;
+  }
+
+  html.theme-christmas .theme-dropdown-item.is-selected {
+    background: rgba(217, 56, 72, 0.22);
+    border-color: rgba(242, 200, 107, 0.58);
+  }
+
+  html.theme-christmas .theme-item-desc {
+    color: #97b8aa;
+  }
+
+  html.theme-christmas .theme-item-check {
+    color: #f4cf7b;
+  }
+
+  html.theme-christmas .music-single-btn {
+    background: #5c1620;
+    border-color: rgba(242, 200, 107, 0.55);
+    color: #fff6e0;
+  }
+
+  html.theme-christmas .music-single-btn:hover {
+    background: #7c1e2c;
+    border-color: #f4cf7b;
+    box-shadow: 0 0 12px rgba(242, 200, 107, 0.35);
+  }
+
+  html.theme-christmas .music-single-btn.is-playing {
+    background: #b52436;
+    border-color: #f4cf7b;
+    box-shadow: 0 0 14px rgba(244, 207, 123, 0.65);
+  }
+
+  html.theme-christmas .toolbar {
+    background: #0b1712;
+    border-bottom-color: #244034;
+  }
+
+  html.theme-christmas .toolbar-group {
+    background: #12241d;
+    border-color: #264538;
+  }
+
+  html.theme-christmas .toolbar-group-label {
+    color: #f4cf7b;
+    border-right-color: #2d5142;
+  }
+
+  html.theme-christmas .toolbar-divider {
+    background: #2d5142;
+  }
+
+  html.theme-christmas .control select,
+  html.theme-christmas .font-size-input,
+  html.theme-christmas .canvas-size-input,
+  html.theme-christmas .text-panel-width-input,
+  html.theme-christmas .stroke-width-input,
+  html.theme-christmas .text-offset-input {
+    background: #0c1914;
+    border-color: #2b4d3f;
+    color: #f2f8f5;
+  }
+
+  html.theme-christmas input[type="file"]::file-selector-button {
+    background: #193328;
+    border-color: #325c4b;
+    color: #edf7f2;
+  }
+
+  html.theme-christmas input[type="file"]::file-selector-button:hover {
+    background: #224436;
+    border-color: #497e68;
+    color: #ffffff;
+  }
+
+  html.theme-christmas .btn-neutral {
+    background: #172e25;
+    border-color: #2d5243;
+    color: #eef7f3;
+  }
+
+  html.theme-christmas .btn-neutral:hover {
+    background: #203e32;
+    border-color: #447561;
+    color: #ffffff;
+  }
+
+  html.theme-christmas .btn-accent,
+  html.theme-christmas .btn-export,
+  html.theme-christmas .btn-color {
+    color: #fff2f4;
+  }
+
+  html.theme-christmas .btn-imgbb {
+    background: #154d34;
+    border-color: #248056;
+    color: #e6fff2;
+  }
+
+  html.theme-christmas .btn-imgbb:hover:not(:disabled) {
+    background: #1c6645;
+    border-color: #36a874;
+    color: #ffffff;
+  }
+
+  html.theme-christmas .btn-imgbb-history {
+    background: #2d2312;
+    border-color: #8f6e2d;
+    color: #fae0a0;
+  }
+
+  html.theme-christmas .btn-imgbb-history:hover {
+    background: #3f3119;
+    border-color: #f4cf7b;
+    color: #ffffff;
+    box-shadow: 0 0 10px rgba(244, 207, 123, 0.22);
+  }
+
+  html.theme-christmas .btn-text-jpeg.is-affected,
+  html.theme-christmas .btn-layer-opt.is-affected,
+  html.theme-christmas .btn-text-badge-toggle.is-affected {
+    background: #162b22;
+    border-color: #2c4f40;
+    color: #b8d1c6;
+  }
+
+  html.theme-christmas .btn-text-jpeg.is-affected:hover,
+  html.theme-christmas .btn-layer-opt.is-affected:hover,
+  html.theme-christmas .btn-text-badge-toggle.is-affected:hover {
+    background: #1f3b2f;
+    border-color: #41705c;
+    color: #ffffff;
+  }
+
+  html.theme-christmas .btn-text-jpeg.is-crisp,
+  html.theme-christmas .btn-layer-opt.is-crisp,
+  html.theme-christmas .btn-text-badge-toggle.is-crisp {
+    background: rgba(244, 207, 123, 0.14);
+    border-color: rgba(244, 207, 123, 0.58);
+    color: #f7d98f;
+  }
+
+  html.theme-christmas .btn-text-jpeg.is-crisp:hover,
+  html.theme-christmas .btn-layer-opt.is-crisp:hover,
+  html.theme-christmas .btn-text-badge-toggle.is-crisp:hover {
+    background: rgba(244, 207, 123, 0.22);
+    border-color: #f4cf7b;
+    color: #ffffff;
+  }
+
+  html.theme-christmas .btn-icon-help {
+    background: #172e25;
+    border-color: #2f5445;
+    color: #f4cf7b;
+  }
+
+  html.theme-christmas .btn-icon-help:hover {
+    background: #214034;
+    border-color: #f4cf7b;
+    color: #ffffff;
+  }
+
+  html.theme-christmas .pane-layers {
+    background: #0d1a15;
+  }
+
+  html.theme-christmas .layers-toolbar,
+  html.theme-christmas .layer-inspector {
+    background: #0a1510;
+  }
+
+  html.theme-christmas .layer-item {
+    background: #14261f;
+    border-color: #264538;
+  }
+
+  html.theme-christmas .layer-item:hover {
+    background: #1b342a;
+    border-color: #396653;
+  }
+
+  html.theme-christmas .layer-item.active .layer-name {
+    color: #f7d88e;
+  }
+
+  html.theme-christmas .layer-thumb {
+    background: #0b1612;
+    border-color: #29493b;
+  }
+
+  html.theme-christmas .layer-mini-btn {
+    background: #193127;
+    border-color: #305747;
+    color: #bcd6cb;
+  }
+
+  html.theme-christmas .layer-mini-btn:hover:not(:disabled) {
+    background: #234537;
+    border-color: #487d67;
+    color: #ffffff;
+  }
+
+  html.theme-christmas .inspector-type-badge {
+    background: #172d24;
+    border-color: #2d5142;
+    color: #bdd6cb;
+  }
+
+  html.theme-christmas .layer-badge,
+  html.theme-christmas .active-text-layer-badge {
+    background: rgba(117, 26, 39, 0.55);
+    color: #fae0a0;
+    border-color: rgba(242, 200, 107, 0.48);
+  }
+
+  html.theme-christmas textarea {
+    background: #0c1813;
+    color: #f2f8f5;
+  }
+
+  html.theme-christmas #quickCharacterNameInput {
+    background: #0c1813 !important;
+    border-color: #2c4e40 !important;
+    color: #f2f8f5 !important;
+  }
+
+  html.theme-christmas .preview-outer {
+    background:
+      linear-gradient(145deg, rgba(217, 56, 72, 0.05), rgba(22, 68, 49, 0.08)),
+      #0c1713;
+  }
+
+  html.theme-christmas .bottom-actions-panel {
+    background: #0b1712;
+  }
+
+  html.theme-christmas .actions-group {
+    background: #13251e;
+    border-color: #264538;
+  }
+
+  html.theme-christmas .actions-group-label {
+    color: #e6c67e;
+  }
+
+  html.theme-christmas .footer-note {
+    background: #09130f;
+  }
+
+  html.theme-christmas .tip-label {
+    color: #f7d98f;
+  }
+
+  html.theme-christmas .tip-nav-btn {
+    background: #152a22;
+    border-color: #2c4f40;
+    color: #b8d1c6;
+  }
+
+  html.theme-christmas .tip-nav-btn:hover {
+    background: #1f3c31;
+    border-color: #f4cf7b;
+    color: #ffffff;
+  }
+
+  html.theme-christmas .color-chips-popover {
+    background: #102019;
+    border-color: #2e5344;
+  }
+
+  html.theme-christmas .color-chips-header,
+  html.theme-christmas .color-chips-footer {
+    border-color: #244236;
+  }
+
+  html.theme-christmas .color-chip-btn {
+    background: #172e25;
+    border-color: #2c4e40;
+  }
+
+  html.theme-christmas .color-chip-btn:hover {
+    background: #214034;
+    border-color: #f4cf7b;
+  }
+
+  html.theme-christmas .color-hex-input {
+    background: #0b1712;
+    border-color: #2d5142;
+  }
+
+  html.theme-christmas .toast {
+    background: #11231c;
+    border-color: #2d5142;
+  }
+
+  html.theme-christmas .toast.toast-success {
+    background: #113022;
+    border-color: #2a8a5d;
+  }
+
+  html.theme-christmas .toast-link,
+  html.theme-christmas .modal-step-desc a,
+  html.theme-christmas .imgbb-history-url:hover,
+  html.theme-christmas .settings-status-badge {
+    color: #f4cf7b;
+  }
+
+  html.theme-christmas .toast-link:hover,
+  html.theme-christmas .modal-step-desc a:hover {
+    color: #fff4d6;
+  }
+
+  html.theme-christmas .modal-dialog {
+    background: #0f1e18;
+    border-color: #2c4f40;
+  }
+
+  html.theme-christmas .modal-header,
+  html.theme-christmas .modal-footer {
+    background: #152921;
+    border-color: #254337;
+  }
+
+  html.theme-christmas .modal-step,
+  html.theme-christmas .settings-section,
+  html.theme-christmas .imgbb-history-item {
+    background: #0c1712;
+    border-color: #234034;
+  }
+
+  html.theme-christmas .imgbb-history-item:hover {
+    background: #12231c;
+    border-color: #35604e;
+  }
+
+  html.theme-christmas .modal-step-number {
+    color: #fff2f4;
+  }
+
+  html.theme-christmas .modal-input {
+    background: #09120e;
+    border-color: #2b4d3f;
+  }
+
+  html.theme-christmas .modal-tip-box {
+    color: #fce7b5;
+  }
+
+  html.theme-christmas .upload-host-option {
+    background: #11211b;
+    border-color: #2a4c3e;
+    color: #e4f0eb;
+  }
+
+  html.theme-christmas .upload-host-option:hover {
+    background: #172e25;
+    border-color: #3e6e5a;
+  }
+
+  html.theme-christmas .upload-host-option.active {
+    background: rgba(217, 56, 72, 0.16);
+    border-color: #d93848;
+    box-shadow: 0 0 0 1px rgba(242, 200, 107, 0.3);
+  }
+
+  html.theme-christmas .upload-host-check {
+    color: #f4cf7b;
+  }
+
+  html.theme-christmas .yt-music-widget {
+    background: #0f1e18;
+    border-color: #305747;
+    box-shadow: 0 10px 30px rgba(3, 10, 7, 0.85), 0 0 16px rgba(212, 168, 79, 0.14);
+  }
+
+  html.theme-christmas .yt-music-header {
+    background: #172e25;
+    border-bottom-color: #28493b;
+  }
+
+  html.theme-christmas .yt-music-icon {
+    color: #f4cf7b;
+  }
+
+  html.theme-christmas .yt-music-body {
+    background: #0c1712;
+  }
+
+  html.theme-christmas .yt-music-controls-row {
+    background: #13251e;
+    border-top-color: #254337;
+  }
+
+  html.theme-christmas .yt-music-volume-range {
+    accent-color: #d93848;
+  }
+
+  html.theme-christmas .pane-history-btn {
+    background: #162c23;
+    border-color: #2d5142;
+    color: #e6f2ed;
+  }
+
+  html.theme-christmas .pane-history-btn:hover:not(:disabled) {
+    background: #203f32;
+    border-color: #f4cf7b;
+    color: #ffffff;
+  }
+
+  html.theme-christmas .inspector-section-label {
+    color: #e6c67e;
+    border-top-color: #223d32;
+  }
+
+  html.theme-christmas .inspector-chip-btn {
+    background: #172e25;
+    border-color: #2e5344;
+    color: #dcebe4;
+  }
+
+  html.theme-christmas .inspector-chip-btn:hover {
+    background: #214034;
+    border-color: #f4cf7b;
+    color: #ffffff;
+  }
+
+  html.theme-christmas .inspector-select {
+    background: #0f1e18;
+    border-color: #2c4f40;
+    color: #f2f8f5;
+  }
+
+  html.theme-christmas .toolbar-tool-btn {
+    background: #172e25;
+    border-color: #2e5344;
+    color: #edf7f2;
+  }
+
+  html.theme-christmas .toolbar-tool-btn:hover:not(:disabled) {
+    background: #214034;
+    border-color: #f4cf7b;
+    color: #ffffff;
+  }
+
+  html.theme-christmas .stage-tool-bar {
+    background: #0f1e18;
+    border-bottom-color: #264538;
+    color: #e8f3ee;
+  }
+
+  html.theme-christmas .stage-tool-readout {
+    background: #162b22;
+    border-color: #2c4f40;
+    color: #f4cf7b;
+  }
+
+  html.theme-christmas .devlog-entry + .devlog-entry {
+    border-top-color: #254337;
+  }
+
+  html.theme-christmas .devlog-entry-date {
+    color: #e6c67e;
+  }
+
+  html.theme-christmas .devlog-change-list {
+    color: #cfe3da;
+  }
+
+  html.theme-christmas .devlog-change-list strong {
+    color: #ffffff;
+  }
+
+  html.theme-christmas .devlog-footer-note {
+    color: #8eb0a2;
+  }
+
+  html.theme-christmas .scene-queue-toggle-btn {
+    background: #162c23;
+    border-color: #2e5344;
+    color: #e6f2ed;
+  }
+
+  html.theme-christmas .scene-queue-toggle-btn:hover {
+    background: #203f32;
+    border-color: #f4cf7b;
+    color: #ffffff;
+  }
+
+  html.theme-christmas .scene-queue-toggle-btn.is-active,
+  html.theme-christmas .scene-queue-toggle-btn.has-queue {
+    background: rgba(217, 56, 72, 0.2);
+    border-color: rgba(242, 200, 107, 0.62);
+    color: #f7d98f;
+  }
+
+  html.theme-christmas .scene-queue-drawer {
+    background: #0c1813;
+    border-bottom-color: #264538;
+  }
+
+  html.theme-christmas textarea.scene-queue-textarea {
+    background: #08110d;
+    border-color: #2b4d3f;
+    color: #f2f8f5;
+  }
+
+  html.theme-christmas .scene-queue-select,
+  html.theme-christmas .scene-queue-num,
+  html.theme-christmas .scene-queue-btn,
+  html.theme-christmas .scene-queue-shot-btn,
+  html.theme-christmas .scene-queue-micro-btn {
+    background: #152921;
+    border-color: #2c4f40;
+    color: #e2f0ea;
+  }
+
+  html.theme-christmas .scene-queue-preset-group {
+    background: #11211b;
+    border-color: #264538;
+  }
+
+  html.theme-christmas .scene-queue-btn:hover:not(:disabled),
+  html.theme-christmas .scene-queue-shot-btn:hover,
+  html.theme-christmas .scene-queue-micro-btn:hover:not(:disabled) {
+    background: #1f3c31;
+    border-color: #f4cf7b;
+    color: #ffffff;
+  }
+
+  html.theme-christmas .scene-queue-btn.is-primary {
+    background: #8f1f2e;
+    border-color: #d93848;
+    color: #ffffff;
+  }
+
+  html.theme-christmas .scene-queue-btn.is-primary:hover:not(:disabled) {
+    background: #b52436;
+    color: #ffffff;
+  }
+
+  html.theme-christmas .scene-queue-shot-btn.is-done {
+    color: #8ee5bc;
+    border-color: rgba(54, 168, 116, 0.45);
+  }
+
+  html.theme-christmas .scene-queue-shot-btn.is-current {
+    background: rgba(217, 56, 72, 0.22);
+    border-color: #f4cf7b;
+    color: #ffffff;
+  }
+
+  html.theme-christmas .scene-queue-sub-row {
+    border-top-color: #203a2f;
+  }
+
+  html.theme-christmas .scene-queue-meta,
+  html.theme-christmas .scene-queue-progress,
+  html.theme-christmas .scene-queue-bg-label {
+    color: #93b3a6;
+  }
 </style>
 </head>
 <body>
@@ -3204,10 +4428,39 @@
       <span>Paste a GTA-style chatlog and preview it with in-game-like colors.</span>
     </div>
     <div class="header-actions">
-      <button id="themeSwitchButton" class="theme-switch-btn" type="button" title="Switch to Vice City Theme" aria-label="Switch theme" aria-pressed="false">
-        <span class="theme-switch-icon" aria-hidden="true">🌴</span>
-        <span id="themeSwitchLabel">Vice City</span>
-      </button>
+      <div class="theme-dropdown" id="themeDropdown">
+        <button id="themeMenuButton" class="theme-switch-btn" type="button" title="Themes (Current: Christmas)" aria-label="Choose theme" aria-haspopup="menu" aria-expanded="false">
+          <span class="theme-switch-icon" id="themeMenuIcon" aria-hidden="true">❄</span>
+          <span id="themeSwitchLabel">Themes</span>
+          <span class="theme-switch-caret" aria-hidden="true">▾</span>
+        </button>
+        <div id="themeDropdownMenu" class="theme-dropdown-menu" role="menu" aria-label="Select theme" style="display: none;">
+          <button type="button" class="theme-dropdown-item" role="menuitemradio" aria-checked="false" data-theme-choice="classic">
+            <span class="theme-swatch theme-swatch-classic" aria-hidden="true"></span>
+            <span class="theme-item-text">
+              <span class="theme-item-name">Classic</span>
+              <span class="theme-item-desc">Original dark &amp; clover</span>
+            </span>
+            <span class="theme-item-check" aria-hidden="true">✓</span>
+          </button>
+          <button type="button" class="theme-dropdown-item" role="menuitemradio" aria-checked="false" data-theme-choice="vice-city">
+            <span class="theme-swatch theme-swatch-vice" aria-hidden="true"></span>
+            <span class="theme-item-text">
+              <span class="theme-item-name">Vice City</span>
+              <span class="theme-item-desc">1986 Ocean Drive sunset</span>
+            </span>
+            <span class="theme-item-check" aria-hidden="true">✓</span>
+          </button>
+          <button type="button" class="theme-dropdown-item is-selected" role="menuitemradio" aria-checked="true" data-theme-choice="christmas">
+            <span class="theme-swatch theme-swatch-christmas" aria-hidden="true"></span>
+            <span class="theme-item-text">
+              <span class="theme-item-name">Christmas</span>
+              <span class="theme-item-desc">Winter pine &amp; falling snow</span>
+            </span>
+            <span class="theme-item-check" aria-hidden="true">✓</span>
+          </button>
+        </div>
+      </div>
       <button id="musicPlayButton" class="music-single-btn" type="button" title="Play 'Matty Boy - I'm Known For That'" aria-label="Play song">
         🎵
       </button>
@@ -3367,12 +4620,15 @@
 
   <main class="workspace">
     <section class="pane pane-input">
-      <div class="pane-title pane-title-flex">
-        <div style="display: flex; align-items: center; gap: 8px;">
+      <div class="pane-title pane-title-flex" style="gap: 6px;">
+        <div style="display: flex; align-items: center; gap: 6px; min-width: 0;">
           <span>Input</span>
           <span id="activeTextLayerBadge" class="active-text-layer-badge" title="Active Chatlog Layer">Chatlog Text 1</span>
+          <button type="button" id="toggleSceneQueueBtn" class="scene-queue-toggle-btn" title="Multi-Screenshot Scene Queue: paste a long RP scene once and step through chunks">
+            Scene Queue
+          </button>
         </div>
-        <div class="quick-char-wrapper" style="display: flex; align-items: center; gap: 6px;" title="Set your character's name to automatically differentiate say dialogue (yours in white, others slightly darker)">
+        <div class="quick-char-wrapper" style="display: flex; align-items: center; gap: 5px; flex-shrink: 0;" title="Set your character's name to automatically differentiate say dialogue (yours in white, others slightly darker)">
           <span style="font-size: 11px; color: #8c8c8c; font-weight: normal;">Character:</span>
           <input
             id="quickCharacterNameInput"
@@ -3380,10 +4636,79 @@
             placeholder="e.g. Carl Johnson"
             spellcheck="false"
             autocomplete="off"
-            style="background: #191919; border: 1px solid #3a3a3a; color: #f1f1f1; font-size: 11px; padding: 2px 7px; border-radius: 4px; width: 140px; outline: none;"
+            style="background: #191919; border: 1px solid #3a3a3a; color: #f1f1f1; font-size: 11px; padding: 2px 7px; border-radius: 4px; width: 112px; outline: none;"
           />
         </div>
       </div>
+
+      <!-- Multi-Screenshot Scene Queue Drawer (hidden by default) -->
+      <div id="sceneQueueDrawer" class="scene-queue-drawer" aria-label="Multi-Screenshot Scene Queue">
+        <input type="file" id="sceneQueueBgFilesInput" accept="image/*,image/gif,.gif" multiple style="display: none;" />
+
+        <!-- Setup View -->
+        <div id="sceneQueueSetupView" class="scene-queue-setup">
+          <div class="scene-queue-header-row">
+            <span class="scene-queue-heading">Scene Queue</span>
+            <span id="sceneQueuePreviewStats" class="scene-queue-meta">Paste a scene to split into shots</span>
+          </div>
+          <textarea
+            id="sceneQueueSourceInput"
+            class="scene-queue-textarea"
+            spellcheck="false"
+            placeholder="Paste your full RP scene chatlog here (or click 'From Editor'). Drop multiple background images here anytime to pair them in order."
+          ></textarea>
+          <div class="scene-queue-controls-row">
+            <div class="scene-queue-split-group">
+              <select id="sceneQueueSplitMode" class="scene-queue-select" title="How to split the scene into screenshots">
+                <option value="lines" selected>Every N lines</option>
+                <option value="breaks">Blank lines / ---</option>
+              </select>
+              <div id="sceneQueueLinesGroup" style="display: inline-flex; align-items: center; gap: 4px;">
+                <input id="sceneQueueLinesInput" type="number" class="scene-queue-num" min="1" max="30" value="8" title="Lines per screenshot" />
+                <div class="scene-queue-preset-group" role="group" aria-label="Lines per shot presets">
+                  <button type="button" class="scene-queue-preset-btn" data-queue-lines="6">6</button>
+                  <button type="button" class="scene-queue-preset-btn is-selected" data-queue-lines="8">8</button>
+                  <button type="button" class="scene-queue-preset-btn" data-queue-lines="10">10</button>
+                  <button type="button" class="scene-queue-preset-btn" data-queue-lines="12">12</button>
+                </div>
+              </div>
+            </div>
+            <div class="scene-queue-actions-group">
+              <button type="button" id="sceneQueuePullEditorBtn" class="scene-queue-btn" title="Copy current text from the editor below into the queue">From Editor</button>
+              <button type="button" id="sceneQueuePairBgSetupBtn" class="scene-queue-btn" title="Select multiple background screenshots to pair in order with each shot">Pair BGs</button>
+              <button type="button" id="sceneQueueBuildBtn" class="scene-queue-btn is-primary" title="Split scene into screenshot chunks">Build Queue</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Stepping View -->
+        <div id="sceneQueueActiveView" class="scene-queue-active" style="display: none;">
+          <div class="scene-queue-controls-row">
+            <div class="scene-queue-nav-group">
+              <button type="button" id="sceneQueuePrevBtn" class="scene-queue-btn" title="Previous shot (Alt+Left)">◀ Prev</button>
+              <span id="sceneQueueCounter" class="scene-queue-counter">Shot 1 / 1</span>
+              <span id="sceneQueueProgress" class="scene-queue-progress">0 done</span>
+              <button type="button" id="sceneQueueNextBtn" class="scene-queue-btn" title="Next shot (Alt+Right)">Next ▶</button>
+            </div>
+            <div class="scene-queue-actions-group">
+              <button type="button" id="sceneQueuePairBgActiveBtn" class="scene-queue-btn" title="Attach or replace batch background screenshots for your shots">Pair BGs</button>
+              <button type="button" id="sceneQueueEditBtn" class="scene-queue-btn" title="Edit full scene text or change split settings">Edit</button>
+              <button type="button" id="sceneQueueClearBtn" class="scene-queue-btn is-danger" title="Clear scene queue (keeps current text in editor)">Clear</button>
+            </div>
+          </div>
+          <div class="scene-queue-strip-row">
+            <div id="sceneQueueShotStrip" class="scene-queue-shot-strip" role="tablist" aria-label="Queued shots"></div>
+          </div>
+          <div class="scene-queue-sub-row">
+            <span id="sceneQueueBgLabel" class="scene-queue-bg-label">Drop images here or click Pair BGs to auto-swap backgrounds</span>
+            <div class="scene-queue-boundary-group">
+              <button type="button" id="sceneQueuePullNextLineBtn" class="scene-queue-micro-btn" title="Pull the first line from the next shot into the end of this shot">↓ Pull line</button>
+              <button type="button" id="sceneQueuePushLastLineBtn" class="scene-queue-micro-btn" title="Push the last line of this shot to the start of the next shot">↑ Push line</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <textarea id="input" spellcheck="false" placeholder="[00:00:00] Carl Johnson says: I love money *rubs his money* I love money.
 [00:00:02] Frank Tenpenny says: Keep moving, Carl.
 [00:00:04] Carl Johnson says: Did you talk to /Tenpenny/ or ☘John☘?
@@ -9082,9 +10407,10 @@
 
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
-      link.download = "gta-rp-chatlog.gif";
+      link.download = typeof getSceneQueueFilename === "function" ? getSceneQueueFilename("gif") : "gta-rp-chatlog.gif";
       link.href = url;
       link.click();
+      if (typeof markActiveSceneQueueShotDone === "function") markActiveSceneQueueShotDone();
       setTimeout(() => URL.revokeObjectURL(url), 10000);
 
       showToast("info", "Downloaded Animated GIF", "Saved your animated GIF screenshot with all chatlog layers.");
@@ -9231,9 +10557,10 @@
       }
       const canvas = await getExportCanvas();
       const link = document.createElement("a");
-      link.download = "gta-rp-chatlog.png";
+      link.download = typeof getSceneQueueFilename === "function" ? getSceneQueueFilename("png") : "gta-rp-chatlog.png";
       link.href = canvas.toDataURL("image/png");
       link.click();
+      if (typeof markActiveSceneQueueShotDone === "function") markActiveSceneQueueShotDone();
     } catch (err) {
       console.error("Failed to download PNG:", err);
       showToast("error", "Download Failed", err?.message || "Could not generate PNG for download.");
@@ -9279,9 +10606,10 @@
       }
 
       const link = document.createElement("a");
-      link.download = "gta-rp-chatlog.jpeg";
+      link.download = typeof getSceneQueueFilename === "function" ? getSceneQueueFilename("jpeg") : "gta-rp-chatlog.jpeg";
       link.href = exportDataUrl;
       link.click();
+      if (typeof markActiveSceneQueueShotDone === "function") markActiveSceneQueueShotDone();
     } catch (err) {
       console.error("Failed to download JPEG:", err);
       showToast("error", "Download Failed", err?.message || "Could not generate JPEG for download.");
@@ -10406,6 +11734,7 @@
     const history = getImgbbUploadHistory();
     history.unshift(record);
     saveImgbbUploadHistory(history);
+    if (typeof markActiveSceneQueueShotDone === "function") markActiveSceneQueueShotDone();
   }
 
   function removeImgbbUploadFromHistory(id) {
@@ -11187,6 +12516,7 @@
       date: "Dec 7, 2026",
       title: "Photo Editing, Undo History & Shortcuts",
       changes: [
+        { label: "Scene Queue (Multi-Screenshot)", detail: "Click Scene Queue above the editor to paste a full RP scene once, split it into chunks, pair batch backgrounds, and step through each shot." },
         { label: "Photo Cutout Crop", detail: "Use Crop Photo to drag a selection and trim a photo layer into a cutout without resizing the canvas." },
         { label: "Image Blur & Redact", detail: "Draw blur or pixelate boxes directly on images to hide HUDs, minimaps, nametags, or license plates." },
         { label: "Layer Controls & Color Sliders", detail: "Rotate, flip horizontally or vertically, and adjust Brightness, Contrast, Saturation, and Sharpen per image layer." },
@@ -11429,25 +12759,39 @@
   }
 
   // ==========================================
-  // Theme Switcher (Classic / Vice City) & YouTube Music Player Integration
+  // Theme Switcher (Classic / Vice City / Christmas) & YouTube Music Player Integration
   // ==========================================
-  const THEME_STORAGE_KEY = "gtarp_chatlog_theme_v1";
+  const THEME_STORAGE_KEY = "gtarp_chatlog_theme_v2";
+  const DEFAULT_THEME = "christmas";
+  const VALID_THEMES = ["classic", "vice-city", "christmas"];
   const CLASSIC_DEFAULT_MUSIC_URL = "https://www.youtube.com/watch?v=EgBQ67xhusU";
   const CLASSIC_DEFAULT_MUSIC_VIDEO_ID = "EgBQ67xhusU";
   const CLASSIC_DEFAULT_MUSIC_TITLE = "Matty Boy - I'm Known For That";
   const VICE_CITY_DEFAULT_MUSIC_URL = "https://www.youtube.com/watch?v=5dPwBWvmcbQ";
   const VICE_CITY_DEFAULT_MUSIC_VIDEO_ID = "5dPwBWvmcbQ";
   const VICE_CITY_DEFAULT_MUSIC_TITLE = "Vice City Theme Music";
+  const CHRISTMAS_DEFAULT_MUSIC_URL = "https://www.youtube.com/watch?v=RmUWWVZw28E";
+  const CHRISTMAS_DEFAULT_MUSIC_VIDEO_ID = "RmUWWVZw28E";
+  const CHRISTMAS_DEFAULT_MUSIC_TITLE = "Christmas Theme Music";
   const MUSIC_STORAGE_KEY = "gtarp_chatlog_custom_music_url";
 
-  const themeSwitchButton = document.getElementById("themeSwitchButton");
-  const themeSwitchLabel = document.getElementById("themeSwitchLabel");
+  const themeDropdown = document.getElementById("themeDropdown");
+  const themeMenuButton = document.getElementById("themeMenuButton");
+  const themeMenuIcon = document.getElementById("themeMenuIcon");
+  const themeDropdownMenu = document.getElementById("themeDropdownMenu");
+  const themeChoiceButtons = Array.from(document.querySelectorAll("[data-theme-choice]"));
+
+  function normalizeThemeName(name) {
+    return VALID_THEMES.includes(name) ? name : DEFAULT_THEME;
+  }
 
   let activeTheme = (() => {
     try {
-      return localStorage.getItem(THEME_STORAGE_KEY) === "vice-city" ? "vice-city" : "classic";
+      return normalizeThemeName(localStorage.getItem(THEME_STORAGE_KEY));
     } catch (e) {
-      return document.documentElement.classList.contains("theme-vice-city") ? "vice-city" : "classic";
+      if (document.documentElement.classList.contains("theme-vice-city")) return "vice-city";
+      if (document.documentElement.classList.contains("theme-christmas")) return "christmas";
+      return DEFAULT_THEME;
     }
   })();
 
@@ -11459,23 +12803,50 @@
     return activeTheme === "vice-city";
   }
 
+  function isChristmasTheme() {
+    return activeTheme === "christmas";
+  }
+
+  function getThemeAccentStatusColor() {
+    if (isViceCityTheme()) return "#35f2ff";
+    if (isChristmasTheme()) return "#f4cf7b";
+    return "#00d984";
+  }
+
+  function getDefaultTrackStatusLabel() {
+    if (isViceCityTheme()) return "Vice City Default";
+    if (isChristmasTheme()) return "Christmas Default";
+    return "Default Track";
+  }
+
   function getDefaultMusicUrl() {
-    return isViceCityTheme() ? VICE_CITY_DEFAULT_MUSIC_URL : CLASSIC_DEFAULT_MUSIC_URL;
+    if (isViceCityTheme()) return VICE_CITY_DEFAULT_MUSIC_URL;
+    if (isChristmasTheme()) return CHRISTMAS_DEFAULT_MUSIC_URL;
+    return CLASSIC_DEFAULT_MUSIC_URL;
   }
 
   function getDefaultMusicVideoId() {
-    return isViceCityTheme() ? VICE_CITY_DEFAULT_MUSIC_VIDEO_ID : CLASSIC_DEFAULT_MUSIC_VIDEO_ID;
+    if (isViceCityTheme()) return VICE_CITY_DEFAULT_MUSIC_VIDEO_ID;
+    if (isChristmasTheme()) return CHRISTMAS_DEFAULT_MUSIC_VIDEO_ID;
+    return CLASSIC_DEFAULT_MUSIC_VIDEO_ID;
   }
 
   function getDefaultMusicTitle() {
     if (isViceCityTheme()) {
       return resolvedVideoTitles[VICE_CITY_DEFAULT_MUSIC_VIDEO_ID] || VICE_CITY_DEFAULT_MUSIC_TITLE;
     }
+    if (isChristmasTheme()) {
+      return resolvedVideoTitles[CHRISTMAS_DEFAULT_MUSIC_VIDEO_ID] || CHRISTMAS_DEFAULT_MUSIC_TITLE;
+    }
     return CLASSIC_DEFAULT_MUSIC_TITLE;
   }
 
   function isBuiltInDefaultVideoId(videoId) {
-    return videoId === CLASSIC_DEFAULT_MUSIC_VIDEO_ID || videoId === VICE_CITY_DEFAULT_MUSIC_VIDEO_ID;
+    return (
+      videoId === CLASSIC_DEFAULT_MUSIC_VIDEO_ID ||
+      videoId === VICE_CITY_DEFAULT_MUSIC_VIDEO_ID ||
+      videoId === CHRISTMAS_DEFAULT_MUSIC_VIDEO_ID
+    );
   }
 
   function extractYouTubeVideoId(urlOrId) {
@@ -11531,6 +12902,9 @@
     }
     if (currentMusicVideoId === VICE_CITY_DEFAULT_MUSIC_VIDEO_ID) {
       return VICE_CITY_DEFAULT_MUSIC_TITLE;
+    }
+    if (currentMusicVideoId === CHRISTMAS_DEFAULT_MUSIC_VIDEO_ID) {
+      return CHRISTMAS_DEFAULT_MUSIC_TITLE;
     }
     return `Custom Track (${currentMusicVideoId})`;
   }
@@ -11592,11 +12966,11 @@
       customMusicUrlInput.value = isCustom ? savedCustom : defaultUrl;
       if (customMusicUrlStatus) {
         if (!isCustom || currentMusicVideoId === defaultId) {
-          customMusicUrlStatus.textContent = isViceCityTheme() ? "Vice City Default" : "Default Track";
+          customMusicUrlStatus.textContent = getDefaultTrackStatusLabel();
           customMusicUrlStatus.style.color = "#888888";
         } else {
           customMusicUrlStatus.textContent = "Custom Track";
-          customMusicUrlStatus.style.color = isViceCityTheme() ? "#35f2ff" : "#00d984";
+          customMusicUrlStatus.style.color = getThemeAccentStatusColor();
         }
       }
     } catch (e) {
@@ -11604,19 +12978,202 @@
     }
   }
 
+  // --- Falling Snow Animation (Christmas Theme Only; Clipped Out of Preview Pane) ---
+  let snowRafId = null;
+  let snowFlakes = [];
+  let snowWidth = 0;
+  let snowHeight = 0;
+  let snowLastTs = 0;
+
+  function getChristmasSnowCanvas() {
+    return document.getElementById("christmasSnowCanvas");
+  }
+
+  function createSnowFlake(w, h, randomY) {
+    const depth = Math.random(); // 0 = far/small, 1 = close/larger
+    return {
+      x: Math.random() * w,
+      y: randomY ? Math.random() * h : -(Math.random() * 40 + 4),
+      r: 0.9 + depth * 2.4,
+      vy: 26 + depth * 54,
+      vx: -6 + Math.random() * 14,
+      swayAmp: 6 + depth * 18,
+      swaySpeed: 0.55 + Math.random() * 0.95,
+      phase: Math.random() * Math.PI * 2,
+      alpha: 0.28 + depth * 0.56
+    };
+  }
+
+  function resizeChristmasSnowCanvas() {
+    const canvas = getChristmasSnowCanvas();
+    if (!canvas) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    snowWidth = w;
+    snowHeight = h;
+    canvas.width = Math.max(1, Math.floor(w * dpr));
+    canvas.height = Math.max(1, Math.floor(h * dpr));
+    const ctx = canvas.getContext("2d");
+    if (ctx) {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    const targetCount = Math.max(48, Math.min(130, Math.round((w * h) / 14500)));
+    if (snowFlakes.length === 0) {
+      for (let i = 0; i < targetCount; i++) {
+        snowFlakes.push(createSnowFlake(w, h, true));
+      }
+    } else if (snowFlakes.length < targetCount) {
+      while (snowFlakes.length < targetCount) {
+        snowFlakes.push(createSnowFlake(w, h, true));
+      }
+    } else if (snowFlakes.length > targetCount) {
+      snowFlakes.length = targetCount;
+    }
+  }
+
+  function drawChristmasSnowFrame(ts) {
+    if (!isChristmasTheme()) {
+      stopChristmasSnow();
+      return;
+    }
+    const canvas = getChristmasSnowCanvas();
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const dt = snowLastTs ? Math.min(0.05, (ts - snowLastTs) / 1000) : 0.016;
+    snowLastTs = ts;
+
+    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const speedFactor = reducedMotion ? 0.22 : 1;
+
+    ctx.clearRect(0, 0, snowWidth, snowHeight);
+
+    const tSec = ts * 0.001;
+    for (let i = 0; i < snowFlakes.length; i++) {
+      const f = snowFlakes[i];
+      f.y += f.vy * speedFactor * dt;
+      f.x += (f.vx + Math.sin(tSec * f.swaySpeed + f.phase) * f.swayAmp) * speedFactor * dt;
+
+      if (f.y - f.r > snowHeight) {
+        snowFlakes[i] = createSnowFlake(snowWidth, snowHeight, false);
+        continue;
+      }
+      if (f.x < -12) f.x = snowWidth + 12;
+      else if (f.x > snowWidth + 12) f.x = -12;
+
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(242, 249, 255, ${f.alpha.toFixed(3)})`;
+      ctx.fill();
+    }
+
+    // Strictly exclude the entire Preview section so snow never overlaps or affects it
+    const previewPane = document.querySelector(".pane-preview");
+    if (previewPane) {
+      const rect = previewPane.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        ctx.clearRect(
+          Math.floor(rect.left),
+          Math.floor(rect.top),
+          Math.ceil(rect.width) + 1,
+          Math.ceil(rect.height) + 1
+        );
+      }
+    }
+
+    snowRafId = window.requestAnimationFrame(drawChristmasSnowFrame);
+  }
+
+  function startChristmasSnow() {
+    const canvas = getChristmasSnowCanvas();
+    if (!canvas) return;
+    resizeChristmasSnowCanvas();
+    if (snowRafId !== null) return;
+    snowLastTs = 0;
+    snowRafId = window.requestAnimationFrame(drawChristmasSnowFrame);
+  }
+
+  function stopChristmasSnow() {
+    if (snowRafId !== null) {
+      window.cancelAnimationFrame(snowRafId);
+      snowRafId = null;
+    }
+    snowLastTs = 0;
+    const canvas = getChristmasSnowCanvas();
+    if (canvas) {
+      const ctx = canvas.getContext("2d");
+      if (ctx) {
+        ctx.clearRect(0, 0, snowWidth || canvas.width, snowHeight || canvas.height);
+      }
+    }
+  }
+
+  window.addEventListener("resize", () => {
+    if (isChristmasTheme()) {
+      resizeChristmasSnowCanvas();
+    }
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") {
+      if (snowRafId !== null) {
+        window.cancelAnimationFrame(snowRafId);
+        snowRafId = null;
+        snowLastTs = 0;
+      }
+    } else if (isChristmasTheme()) {
+      startChristmasSnow();
+    }
+  });
+
+  function setThemeDropdownOpen(isOpen) {
+    if (!themeDropdownMenu || !themeMenuButton) return;
+    themeDropdownMenu.style.display = isOpen ? "flex" : "none";
+    themeMenuButton.setAttribute("aria-expanded", isOpen ? "true" : "false");
+  }
+
   function syncThemeButtonUI() {
-    const vice = isViceCityTheme();
-    document.documentElement.classList.toggle("theme-vice-city", vice);
-    if (themeSwitchButton) {
-      themeSwitchButton.setAttribute("aria-pressed", vice ? "true" : "false");
-      themeSwitchButton.title = vice ? "Switch back to Classic Theme" : "Switch to Vice City Theme";
-      const iconEl = themeSwitchButton.querySelector(".theme-switch-icon");
-      if (iconEl) {
-        iconEl.textContent = vice ? "☘" : "🌴";
+    document.documentElement.classList.toggle("theme-vice-city", isViceCityTheme());
+    document.documentElement.classList.toggle("theme-christmas", isChristmasTheme());
+
+    const iconMap = {
+      classic: "☘",
+      "vice-city": "🌴",
+      christmas: "❄"
+    };
+    const nameMap = {
+      classic: "Classic",
+      "vice-city": "Vice City",
+      christmas: "Christmas"
+    };
+
+    if (themeMenuIcon) {
+      themeMenuIcon.textContent = iconMap[activeTheme] || "🎨";
+    }
+    if (themeMenuButton) {
+      themeMenuButton.title = `Themes (Current: ${nameMap[activeTheme] || "Classic"})`;
+    }
+
+    themeChoiceButtons.forEach((btn) => {
+      const choice = btn.getAttribute("data-theme-choice");
+      const isSelected = choice === activeTheme;
+      btn.classList.toggle("is-selected", isSelected);
+      btn.setAttribute("aria-checked", isSelected ? "true" : "false");
+    });
+
+    if (isChristmasTheme()) {
+      if (document.readyState === "loading") {
+        window.addEventListener("DOMContentLoaded", startChristmasSnow, { once: true });
+      } else {
+        setTimeout(() => {
+          if (isChristmasTheme()) startChristmasSnow();
+        }, 0);
       }
-      if (themeSwitchLabel) {
-        themeSwitchLabel.textContent = vice ? "Classic" : "Vice City";
-      }
+    } else {
+      stopChristmasSnow();
     }
   }
 
@@ -11654,7 +13211,7 @@
   }
 
   function setAppTheme(themeName) {
-    activeTheme = (themeName === "vice-city") ? "vice-city" : "classic";
+    activeTheme = normalizeThemeName(themeName);
     try {
       localStorage.setItem(THEME_STORAGE_KEY, activeTheme);
     } catch (e) {}
@@ -11663,11 +13220,36 @@
     applyThemeDefaultMusicIfUsingDefault();
   }
 
-  if (themeSwitchButton) {
-    themeSwitchButton.addEventListener("click", () => {
-      setAppTheme(isViceCityTheme() ? "classic" : "vice-city");
+  if (themeMenuButton) {
+    themeMenuButton.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const currentlyOpen = themeDropdownMenu && themeDropdownMenu.style.display !== "none";
+      setThemeDropdownOpen(!currentlyOpen);
     });
   }
+
+  themeChoiceButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const choice = btn.getAttribute("data-theme-choice");
+      setAppTheme(choice);
+      setThemeDropdownOpen(false);
+    });
+  });
+
+  document.addEventListener("click", (e) => {
+    if (themeDropdownMenu && themeDropdownMenu.style.display !== "none") {
+      if (themeDropdown && !themeDropdown.contains(e.target)) {
+        setThemeDropdownOpen(false);
+      }
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && themeDropdownMenu && themeDropdownMenu.style.display !== "none") {
+      setThemeDropdownOpen(false);
+      if (themeMenuButton) themeMenuButton.focus();
+    }
+  });
 
   syncThemeButtonUI();
   setMusicPlayingUI(false);
@@ -11686,7 +13268,7 @@
       } catch (e) {}
       if (customMusicUrlInput) customMusicUrlInput.value = defaultUrl;
       if (customMusicUrlStatus) {
-        customMusicUrlStatus.textContent = isViceCityTheme() ? "Vice City Default" : "Default Track";
+        customMusicUrlStatus.textContent = getDefaultTrackStatusLabel();
         customMusicUrlStatus.style.color = "#888888";
       }
     } else {
@@ -11709,9 +13291,9 @@
       } catch (e) {}
       if (customMusicUrlStatus) {
         customMusicUrlStatus.textContent = (parsedId === defaultId)
-          ? (isViceCityTheme() ? "Vice City Default" : "Default Track")
+          ? getDefaultTrackStatusLabel()
           : "Saved ✓";
-        customMusicUrlStatus.style.color = isViceCityTheme() ? "#35f2ff" : "#00d984";
+        customMusicUrlStatus.style.color = getThemeAccentStatusColor();
       }
     }
 
@@ -12994,6 +14576,498 @@
     }
   });
 
+  // --- Multi-Screenshot Scene Queue ---
+  const toggleSceneQueueBtn = document.getElementById("toggleSceneQueueBtn");
+  const sceneQueueDrawer = document.getElementById("sceneQueueDrawer");
+  const sceneQueueSetupView = document.getElementById("sceneQueueSetupView");
+  const sceneQueueActiveView = document.getElementById("sceneQueueActiveView");
+  const sceneQueueSourceInput = document.getElementById("sceneQueueSourceInput");
+  const sceneQueuePreviewStats = document.getElementById("sceneQueuePreviewStats");
+  const sceneQueueSplitMode = document.getElementById("sceneQueueSplitMode");
+  const sceneQueueLinesGroup = document.getElementById("sceneQueueLinesGroup");
+  const sceneQueueLinesInput = document.getElementById("sceneQueueLinesInput");
+  const sceneQueuePresetBtns = Array.from(document.querySelectorAll("[data-queue-lines]"));
+  const sceneQueuePullEditorBtn = document.getElementById("sceneQueuePullEditorBtn");
+  const sceneQueuePairBgSetupBtn = document.getElementById("sceneQueuePairBgSetupBtn");
+  const sceneQueueBuildBtn = document.getElementById("sceneQueueBuildBtn");
+  const sceneQueueBgFilesInput = document.getElementById("sceneQueueBgFilesInput");
+
+  const sceneQueuePrevBtn = document.getElementById("sceneQueuePrevBtn");
+  const sceneQueueNextBtn = document.getElementById("sceneQueueNextBtn");
+  const sceneQueueCounter = document.getElementById("sceneQueueCounter");
+  const sceneQueueProgress = document.getElementById("sceneQueueProgress");
+  const sceneQueuePairBgActiveBtn = document.getElementById("sceneQueuePairBgActiveBtn");
+  const sceneQueueEditBtn = document.getElementById("sceneQueueEditBtn");
+  const sceneQueueClearBtn = document.getElementById("sceneQueueClearBtn");
+  const sceneQueueShotStrip = document.getElementById("sceneQueueShotStrip");
+  const sceneQueueBgLabel = document.getElementById("sceneQueueBgLabel");
+  const sceneQueuePullNextLineBtn = document.getElementById("sceneQueuePullNextLineBtn");
+  const sceneQueuePushLastLineBtn = document.getElementById("sceneQueuePushLastLineBtn");
+
+  let sceneQueueOpen = false;
+  let sceneQueueEditing = false;
+  let sceneQueueShots = []; // Array of { text: string, bgFile: File|null, done: boolean }
+  let sceneQueueActiveIndex = 0;
+  let sceneQueuePendingBgFiles = [];
+  let sceneQueueLastLoadedBgFile = null;
+  let isSyncingSceneQueueInput = false;
+
+  function splitSceneTextIntoChunks(rawText, mode, linesPerShot) {
+    const normalized = String(rawText || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+    if (!normalized.trim()) return [];
+
+    if (mode === "breaks") {
+      // Split on blank lines or explicit --- divider lines
+      return normalized
+        .split(/\n\s*(?:---+[\t ]*\n+|\n+)/)
+        .map(chunk => chunk.split("\n").filter(l => !/^\s*---+\s*$/.test(l)).join("\n").trim())
+        .filter(Boolean);
+    }
+
+    const perShot = Math.max(1, Math.min(30, parseInt(linesPerShot, 10) || 8));
+    const lines = normalized.split("\n").filter(line => line.trim() !== "");
+    const chunks = [];
+    for (let i = 0; i < lines.length; i += perShot) {
+      chunks.push(lines.slice(i, i + perShot).join("\n"));
+    }
+    return chunks;
+  }
+
+  function updateSceneQueueSetupStats() {
+    if (!sceneQueuePreviewStats || !sceneQueueSourceInput) return;
+    const mode = sceneQueueSplitMode ? sceneQueueSplitMode.value : "lines";
+    const linesPerShot = sceneQueueLinesInput ? parseInt(sceneQueueLinesInput.value, 10) || 8 : 8;
+    const raw = sceneQueueSourceInput.value;
+    const nonEmptyLines = raw.split(/\r?\n/).filter(l => l.trim() !== "" && !/^\s*---+\s*$/.test(l)).length;
+    const chunks = splitSceneTextIntoChunks(raw, mode, linesPerShot);
+
+    if (sceneQueueLinesGroup) {
+      sceneQueueLinesGroup.style.display = mode === "lines" ? "inline-flex" : "none";
+    }
+    sceneQueuePresetBtns.forEach(btn => {
+      const val = parseInt(btn.getAttribute("data-queue-lines"), 10);
+      btn.classList.toggle("is-selected", val === linesPerShot);
+    });
+
+    if (chunks.length === 0) {
+      sceneQueuePreviewStats.textContent = sceneQueuePendingBgFiles.length > 0
+        ? `${sceneQueuePendingBgFiles.length} BG${sceneQueuePendingBgFiles.length === 1 ? "" : "s"} ready · paste a scene`
+        : "Paste a scene to split into shots";
+    } else {
+      const bgPart = sceneQueuePendingBgFiles.length > 0
+        ? ` · ${sceneQueuePendingBgFiles.length} BG${sceneQueuePendingBgFiles.length === 1 ? "" : "s"}`
+        : "";
+      sceneQueuePreviewStats.textContent = `${nonEmptyLines} line${nonEmptyLines === 1 ? "" : "s"} · ${chunks.length} shot${chunks.length === 1 ? "" : "s"}${bgPart}`;
+    }
+
+    if (sceneQueuePairBgSetupBtn) {
+      sceneQueuePairBgSetupBtn.textContent = sceneQueuePendingBgFiles.length > 0
+        ? `Pair BGs (${sceneQueuePendingBgFiles.length})`
+        : "Pair BGs";
+    }
+  }
+
+  function updateSceneQueueToggleLabel() {
+    if (!toggleSceneQueueBtn) return;
+    const hasQueue = sceneQueueShots.length > 0;
+    toggleSceneQueueBtn.classList.toggle("is-active", sceneQueueOpen);
+    toggleSceneQueueBtn.classList.toggle("has-queue", hasQueue);
+    if (hasQueue) {
+      toggleSceneQueueBtn.textContent = `Queue ${sceneQueueActiveIndex + 1}/${sceneQueueShots.length}`;
+    } else {
+      toggleSceneQueueBtn.textContent = "Scene Queue";
+    }
+  }
+
+  function renderSceneQueueUI() {
+    if (!sceneQueueDrawer) return;
+    sceneQueueDrawer.classList.toggle("is-open", sceneQueueOpen);
+    updateSceneQueueToggleLabel();
+
+    const showActive = sceneQueueShots.length > 0 && !sceneQueueEditing;
+    if (sceneQueueSetupView) sceneQueueSetupView.style.display = showActive ? "none" : "flex";
+    if (sceneQueueActiveView) sceneQueueActiveView.style.display = showActive ? "flex" : "none";
+
+    if (!showActive) {
+      updateSceneQueueSetupStats();
+      return;
+    }
+
+    const total = sceneQueueShots.length;
+    const idx = Math.max(0, Math.min(sceneQueueActiveIndex, total - 1));
+    sceneQueueActiveIndex = idx;
+    const currentShot = sceneQueueShots[idx];
+    const doneCount = sceneQueueShots.filter(s => s.done).length;
+    const pairedBgCount = sceneQueueShots.filter(s => Boolean(s.bgFile)).length;
+
+    if (sceneQueueCounter) {
+      sceneQueueCounter.textContent = `Shot ${idx + 1} / ${total}`;
+    }
+    if (sceneQueueProgress) {
+      sceneQueueProgress.textContent = `${doneCount}/${total} done`;
+    }
+    if (sceneQueuePrevBtn) {
+      sceneQueuePrevBtn.disabled = idx <= 0;
+    }
+    if (sceneQueueNextBtn) {
+      sceneQueueNextBtn.disabled = idx >= total - 1;
+    }
+    if (sceneQueuePairBgActiveBtn) {
+      sceneQueuePairBgActiveBtn.textContent = pairedBgCount > 0 ? `BGs (${pairedBgCount})` : "Pair BGs";
+    }
+
+    if (sceneQueueBgLabel) {
+      if (currentShot && currentShot.bgFile) {
+        sceneQueueBgLabel.textContent = `BG: ${currentShot.bgFile.name}`;
+        sceneQueueBgLabel.title = `Paired background for Shot ${idx + 1}: ${currentShot.bgFile.name}`;
+      } else {
+        sceneQueueBgLabel.textContent = pairedBgCount > 0
+          ? "No BG paired for this shot — swap manually or drop images here"
+          : "Drop images here or click Pair BGs to auto-swap backgrounds";
+        sceneQueueBgLabel.title = "";
+      }
+    }
+
+    const currentLines = currentShot ? currentShot.text.split(/\r?\n/).filter(l => l.trim() !== "") : [];
+    const nextShot = idx + 1 < total ? sceneQueueShots[idx + 1] : null;
+    const nextLines = nextShot ? nextShot.text.split(/\r?\n/).filter(l => l.trim() !== "") : [];
+    if (sceneQueuePullNextLineBtn) {
+      sceneQueuePullNextLineBtn.disabled = nextLines.length === 0;
+    }
+    if (sceneQueuePushLastLineBtn) {
+      sceneQueuePushLastLineBtn.disabled = currentLines.length <= 1;
+    }
+
+    if (sceneQueueShotStrip) {
+      sceneQueueShotStrip.innerHTML = "";
+      sceneQueueShots.forEach((shot, shotIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "scene-queue-shot-btn" +
+          (shotIdx === idx ? " is-current" : "") +
+          (shot.done ? " is-done" : "");
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", shotIdx === idx ? "true" : "false");
+
+        const firstLine = (shot.text.split(/\r?\n/).find(l => l.trim() !== "") || "(empty)").trim();
+        const bgNote = shot.bgFile ? `\nBG: ${shot.bgFile.name}` : "";
+        btn.title = `Shot ${shotIdx + 1}: ${firstLine.slice(0, 90)}${bgNote}`;
+
+        btn.appendChild(document.createTextNode(String(shotIdx + 1)));
+        if (shot.done) {
+          const check = document.createElement("span");
+          check.className = "scene-queue-shot-check";
+          check.textContent = "✓";
+          btn.appendChild(check);
+        }
+        if (shot.bgFile) {
+          const bgMark = document.createElement("span");
+          bgMark.className = "scene-queue-shot-bg-mark";
+          bgMark.textContent = "🖼";
+          btn.appendChild(bgMark);
+        }
+
+        btn.addEventListener("click", () => goToSceneQueueShot(shotIdx));
+        sceneQueueShotStrip.appendChild(btn);
+      });
+
+      const activeBtn = sceneQueueShotStrip.querySelector(".is-current");
+      if (activeBtn && typeof activeBtn.scrollIntoView === "function") {
+        activeBtn.scrollIntoView({ block: "nearest", inline: "nearest" });
+      }
+    }
+  }
+
+  function applySceneQueueShotToEditor(index, options = {}) {
+    if (index < 0 || index >= sceneQueueShots.length) return;
+    const shot = sceneQueueShots[index];
+    isSyncingSceneQueueInput = true;
+    input.value = shot.text;
+    const activeText = getActiveTextLayer();
+    if (activeText) {
+      activeText.text = shot.text;
+    }
+    render();
+    isSyncingSceneQueueInput = false;
+
+    if (!options.skipBg && shot.bgFile && shot.bgFile !== sceneQueueLastLoadedBgFile) {
+      sceneQueueLastLoadedBgFile = shot.bgFile;
+      loadBackgroundImageFile(shot.bgFile);
+    }
+  }
+
+  function goToSceneQueueShot(index) {
+    if (sceneQueueShots.length === 0) return;
+    const clamped = Math.max(0, Math.min(index, sceneQueueShots.length - 1));
+    // Persist any edits in current shot before leaving
+    if (sceneQueueShots[sceneQueueActiveIndex]) {
+      sceneQueueShots[sceneQueueActiveIndex].text = input.value;
+    }
+    sceneQueueActiveIndex = clamped;
+    applySceneQueueShotToEditor(clamped);
+    renderSceneQueueUI();
+  }
+
+  function pairBackgroundFilesToQueue(fileList) {
+    const files = Array.from(fileList || [])
+      .filter(f => f && f.type && f.type.startsWith("image/"))
+      .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }));
+    if (files.length === 0) return;
+
+    sceneQueuePendingBgFiles = files;
+
+    if (sceneQueueShots.length > 0) {
+      sceneQueueShots.forEach((shot, i) => {
+        shot.bgFile = i < files.length ? files[i] : null;
+      });
+      const currentShot = sceneQueueShots[sceneQueueActiveIndex];
+      if (currentShot && currentShot.bgFile && currentShot.bgFile !== sceneQueueLastLoadedBgFile) {
+        sceneQueueLastLoadedBgFile = currentShot.bgFile;
+        loadBackgroundImageFile(currentShot.bgFile);
+      }
+    }
+
+    renderSceneQueueUI();
+  }
+
+  function getSceneQueueFilename(ext) {
+    if (sceneQueueShots.length > 0) {
+      const num = String(sceneQueueActiveIndex + 1).padStart(2, "0");
+      return `gta-rp-chatlog-${num}.${ext}`;
+    }
+    return `gta-rp-chatlog.${ext}`;
+  }
+
+  function markActiveSceneQueueShotDone() {
+    if (sceneQueueShots.length === 0 || !sceneQueueShots[sceneQueueActiveIndex]) return;
+    sceneQueueShots[sceneQueueActiveIndex].done = true;
+    renderSceneQueueUI();
+  }
+
+  // Keep current shot synced as user edits text in #input
+  input.addEventListener("input", () => {
+    if (isSyncingSceneQueueInput) return;
+    if (sceneQueueShots.length > 0 && sceneQueueShots[sceneQueueActiveIndex]) {
+      sceneQueueShots[sceneQueueActiveIndex].text = input.value;
+    }
+  });
+
+  if (toggleSceneQueueBtn) {
+    toggleSceneQueueBtn.addEventListener("click", () => {
+      sceneQueueOpen = !sceneQueueOpen;
+      if (sceneQueueOpen && sceneQueueShots.length === 0 && sceneQueueSourceInput && !sceneQueueSourceInput.value.trim() && input.value.trim()) {
+        // Pre-fill stats nicely without overwriting if user hasn't typed yet
+        updateSceneQueueSetupStats();
+      }
+      renderSceneQueueUI();
+    });
+  }
+
+  if (sceneQueueSourceInput) {
+    sceneQueueSourceInput.addEventListener("input", updateSceneQueueSetupStats);
+  }
+  if (sceneQueueSplitMode) {
+    sceneQueueSplitMode.addEventListener("change", updateSceneQueueSetupStats);
+  }
+  if (sceneQueueLinesInput) {
+    sceneQueueLinesInput.addEventListener("input", updateSceneQueueSetupStats);
+  }
+  sceneQueuePresetBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const val = btn.getAttribute("data-queue-lines");
+      if (sceneQueueLinesInput && val) {
+        sceneQueueLinesInput.value = val;
+        updateSceneQueueSetupStats();
+      }
+    });
+  });
+
+  if (sceneQueuePullEditorBtn) {
+    sceneQueuePullEditorBtn.addEventListener("click", () => {
+      if (!sceneQueueSourceInput) return;
+      sceneQueueSourceInput.value = input.value;
+      updateSceneQueueSetupStats();
+      sceneQueueSourceInput.focus();
+    });
+  }
+
+  if (sceneQueuePairBgSetupBtn && sceneQueueBgFilesInput) {
+    sceneQueuePairBgSetupBtn.addEventListener("click", () => {
+      sceneQueueBgFilesInput.value = "";
+      sceneQueueBgFilesInput.click();
+    });
+  }
+
+  if (sceneQueuePairBgActiveBtn && sceneQueueBgFilesInput) {
+    sceneQueuePairBgActiveBtn.addEventListener("click", () => {
+      sceneQueueBgFilesInput.value = "";
+      sceneQueueBgFilesInput.click();
+    });
+  }
+
+  if (sceneQueueBgFilesInput) {
+    sceneQueueBgFilesInput.addEventListener("change", (e) => {
+      pairBackgroundFilesToQueue(e.target.files);
+    });
+  }
+
+  // Drag & drop multiple images onto Scene Queue drawer to batch-pair backgrounds
+  if (sceneQueueDrawer) {
+    sceneQueueDrawer.addEventListener("dragover", (e) => {
+      if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes("Files")) {
+        e.preventDefault();
+        sceneQueueDrawer.classList.add("is-dragover");
+      }
+    });
+    sceneQueueDrawer.addEventListener("dragleave", (e) => {
+      if (!sceneQueueDrawer.contains(e.relatedTarget)) {
+        sceneQueueDrawer.classList.remove("is-dragover");
+      }
+    });
+    sceneQueueDrawer.addEventListener("drop", (e) => {
+      sceneQueueDrawer.classList.remove("is-dragover");
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+        const imgs = Array.from(e.dataTransfer.files).filter(f => f.type && f.type.startsWith("image/"));
+        if (imgs.length > 0) {
+          e.preventDefault();
+          e.stopPropagation();
+          pairBackgroundFilesToQueue(imgs);
+        }
+      }
+    });
+  }
+
+  if (sceneQueueBuildBtn) {
+    sceneQueueBuildBtn.addEventListener("click", () => {
+      const mode = sceneQueueSplitMode ? sceneQueueSplitMode.value : "lines";
+      const linesPerShot = sceneQueueLinesInput ? parseInt(sceneQueueLinesInput.value, 10) || 8 : 8;
+      let rawText = sceneQueueSourceInput ? sceneQueueSourceInput.value : "";
+      if (!rawText.trim() && input.value.trim()) {
+        rawText = input.value;
+        if (sceneQueueSourceInput) sceneQueueSourceInput.value = rawText;
+      }
+      const chunks = splitSceneTextIntoChunks(rawText, mode, linesPerShot);
+      if (chunks.length === 0) {
+        showToast("warning", "Empty Scene", "Paste a chatlog into Scene Queue first (or type in the editor).");
+        return;
+      }
+
+      sceneQueueShots = chunks.map((text, idx) => ({
+        text,
+        bgFile: idx < sceneQueuePendingBgFiles.length ? sceneQueuePendingBgFiles[idx] : null,
+        done: false
+      }));
+      sceneQueueActiveIndex = 0;
+      sceneQueueEditing = false;
+      sceneQueueLastLoadedBgFile = null;
+      applySceneQueueShotToEditor(0);
+      renderSceneQueueUI();
+    });
+  }
+
+  if (sceneQueuePrevBtn) {
+    sceneQueuePrevBtn.addEventListener("click", () => goToSceneQueueShot(sceneQueueActiveIndex - 1));
+  }
+  if (sceneQueueNextBtn) {
+    sceneQueueNextBtn.addEventListener("click", () => goToSceneQueueShot(sceneQueueActiveIndex + 1));
+  }
+
+  if (sceneQueuePullNextLineBtn) {
+    sceneQueuePullNextLineBtn.addEventListener("click", () => {
+      const i = sceneQueueActiveIndex;
+      if (i < 0 || i >= sceneQueueShots.length - 1) return;
+      sceneQueueShots[i].text = input.value;
+      const nextLines = sceneQueueShots[i + 1].text.split(/\r?\n/);
+      const firstNonEmptyIdx = nextLines.findIndex(l => l.trim() !== "");
+      if (firstNonEmptyIdx === -1) return;
+      const pulledLine = nextLines[firstNonEmptyIdx];
+      const remainingNext = nextLines.slice(firstNonEmptyIdx + 1).join("\n").trim();
+
+      sceneQueueShots[i].text = sceneQueueShots[i].text.trim()
+        ? sceneQueueShots[i].text.replace(/\s+$/, "") + "\n" + pulledLine
+        : pulledLine;
+
+      if (remainingNext) {
+        sceneQueueShots[i + 1].text = remainingNext;
+      } else {
+        sceneQueueShots.splice(i + 1, 1);
+      }
+
+      applySceneQueueShotToEditor(i, { skipBg: true });
+      renderSceneQueueUI();
+    });
+  }
+
+  if (sceneQueuePushLastLineBtn) {
+    sceneQueuePushLastLineBtn.addEventListener("click", () => {
+      const i = sceneQueueActiveIndex;
+      if (i < 0 || i >= sceneQueueShots.length) return;
+      sceneQueueShots[i].text = input.value;
+      const currLines = sceneQueueShots[i].text.split(/\r?\n/).filter(l => l.trim() !== "");
+      if (currLines.length <= 1) return;
+
+      const pushedLine = currLines.pop();
+      sceneQueueShots[i].text = currLines.join("\n");
+
+      if (i + 1 < sceneQueueShots.length) {
+        sceneQueueShots[i + 1].text = sceneQueueShots[i + 1].text.trim()
+          ? pushedLine + "\n" + sceneQueueShots[i + 1].text.replace(/^\s+/, "")
+          : pushedLine;
+      } else {
+        sceneQueueShots.push({
+          text: pushedLine,
+          bgFile: sceneQueuePendingBgFiles[sceneQueueShots.length] || null,
+          done: false
+        });
+      }
+
+      applySceneQueueShotToEditor(i, { skipBg: true });
+      renderSceneQueueUI();
+    });
+  }
+
+  if (sceneQueueEditBtn) {
+    sceneQueueEditBtn.addEventListener("click", () => {
+      if (sceneQueueShots.length > 0 && sceneQueueShots[sceneQueueActiveIndex]) {
+        sceneQueueShots[sceneQueueActiveIndex].text = input.value;
+      }
+      if (sceneQueueSourceInput && sceneQueueShots.length > 0) {
+        const mode = sceneQueueSplitMode ? sceneQueueSplitMode.value : "lines";
+        sceneQueueSourceInput.value = sceneQueueShots
+          .map(s => s.text.trim())
+          .filter(Boolean)
+          .join(mode === "breaks" ? "\n---\n" : "\n");
+      }
+      sceneQueueEditing = true;
+      renderSceneQueueUI();
+    });
+  }
+
+  if (sceneQueueClearBtn) {
+    sceneQueueClearBtn.addEventListener("click", () => {
+      sceneQueueShots = [];
+      sceneQueueActiveIndex = 0;
+      sceneQueueEditing = false;
+      sceneQueuePendingBgFiles = [];
+      sceneQueueLastLoadedBgFile = null;
+      if (sceneQueueSourceInput) sceneQueueSourceInput.value = "";
+      renderSceneQueueUI();
+    });
+  }
+
+  // Alt+Left / Alt+Right keyboard shortcut to step through queued shots
+  document.addEventListener("keydown", (e) => {
+    if (!e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (sceneQueueShots.length === 0 || sceneQueueEditing) return;
+    if (e.key === "ArrowLeft" && sceneQueueActiveIndex > 0) {
+      e.preventDefault();
+      goToSceneQueueShot(sceneQueueActiveIndex - 1);
+    } else if (e.key === "ArrowRight" && sceneQueueActiveIndex < sceneQueueShots.length - 1) {
+      e.preventDefault();
+      goToSceneQueueShot(sceneQueueActiveIndex + 1);
+    }
+  });
+
   // Initial sync for undo buttons
   updateUndoRedoButtons();
 
@@ -13035,5 +15109,6 @@
     </div>
   </div>
 </div>
+<canvas id="christmasSnowCanvas" class="christmas-snow-canvas" aria-hidden="true"></canvas>
 </body>
 </html>
